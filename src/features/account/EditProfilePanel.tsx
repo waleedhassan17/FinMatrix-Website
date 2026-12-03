@@ -11,12 +11,7 @@ import { ApiError } from '@/networks/network/apiHelpers';
 import { setIdentity } from '@/store/authSlice';
 import { useAppDispatch } from '@/store/store';
 import type { AuthUser } from '@/types';
-import {
-  formatPkPhoneForDisplay,
-  isValidPkMobile,
-  normalizePkPhone,
-  PK_MOBILE_MESSAGE,
-} from '@/utils/phone';
+import { formatPhoneForDisplay, isValidPhone, MOBILE_MESSAGE, normalizePhone } from '@/utils/phone';
 
 const FORM_ID = 'edit-profile-form';
 const NAME_MAX = 120;
@@ -31,7 +26,7 @@ const nameError = (raw: string): string => {
 };
 
 const phoneError = (raw: string): string =>
-  raw.trim() && !isValidPkMobile(raw) ? PK_MOBILE_MESSAGE : '';
+  raw.trim() && !isValidPhone(raw) ? MOBILE_MESSAGE : '';
 
 /**
  * The signed-in person's own name and phone. Their email or username is shown
@@ -54,7 +49,7 @@ export function EditProfilePanel({
 }) {
   const dispatch = useAppDispatch();
   const [name, setName] = useState(user.displayName ?? '');
-  const [phone, setPhone] = useState(formatPkPhoneForDisplay(user.phone) || (user.phone ?? ''));
+  const [phone, setPhone] = useState(formatPhoneForDisplay(user.phone) || (user.phone ?? ''));
   const [touched, setTouched] = useState({ name: false, phone: false });
   const [submitted, setSubmitted] = useState(false);
 
@@ -63,7 +58,7 @@ export function EditProfilePanel({
     name: (touched.name || submitted) && errors.name,
     phone: (touched.phone || submitted) && errors.phone,
   };
-  const nextPhone = normalizePkPhone(phone) ?? null;
+  const nextPhone = normalizePhone(phone) ?? null;
   const dirty = tidyName(name) !== (user.displayName ?? '') || nextPhone !== (user.phone ?? null);
 
   const save = useMutation({
@@ -147,7 +142,7 @@ export function EditProfilePanel({
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="0312 3456789"
+          placeholder="With country code, e.g. +44 7911 123456"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           onBlur={() => setTouched((t) => ({ ...t, phone: true }))}

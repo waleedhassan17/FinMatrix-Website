@@ -29,7 +29,7 @@ export const effectiveWhatsapp = (s: WhatsappFieldsState, phone: string) => (s.t
 export const whatsappFieldError = (s: WhatsappFieldsState, phone: string): string | null => {
   const v = effectiveWhatsapp(s, phone).trim();
   if (!s.touched || v === '') return null;
-  return formatWhatsappPreview(v) ? null : 'Not a WhatsApp number. Use 0300 1234567 or +92 300 1234567.';
+  return formatWhatsappPreview(v) ? null : 'Not a WhatsApp number. Enter it with its country code, e.g. +971 50 123 4567.';
 };
 
 /** The API fields. The number goes only when edited — untouched, the server keeps or re-derives it. */

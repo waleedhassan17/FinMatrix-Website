@@ -10,6 +10,7 @@
 // it is never used.
 
 import { meetsPasswordPolicy } from '@/utils/password';
+import { CURRENCIES } from '@/config/countries';
 
 // ─── Company profile ────────────────────────────────────
 
@@ -59,14 +60,11 @@ export const FISCAL_MONTH_OPTIONS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ].map((label, i) => ({ value: String(i + 1), label }));
 
-export const CURRENCY_OPTIONS = [
-  { value: 'PKR', label: 'PKR — Pakistani rupee' },
-  { value: 'USD', label: 'USD — US dollar' },
-  { value: 'AED', label: 'AED — UAE dirham' },
-  { value: 'SAR', label: 'SAR — Saudi riyal' },
-  { value: 'GBP', label: 'GBP — Pound sterling' },
-  { value: 'EUR', label: 'EUR — Euro' },
-];
+/** Every ISO 4217 currency a country uses (config/countries.ts). */
+export const CURRENCY_OPTIONS = CURRENCIES.map((c) => ({
+  value: c.code,
+  label: `${c.code} — ${c.name}`,
+}));
 
 export const profileToForm = (p: CompanyProfile): CompanyProfileForm => ({
   name: p.name,

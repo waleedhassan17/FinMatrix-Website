@@ -9,6 +9,7 @@
 import type { ShareableDocument } from '@/features/share/shareDocument';
 import { formatShortDate } from '@/models/reportPeriod';
 import type { CompanyProfile } from '@/models/settings';
+import { countryByName } from '@/config/countries';
 
 export interface DocCompany {
   name: string;
@@ -117,7 +118,13 @@ export const companyForDocument = (
   addressLines: addressLines(profile?.address),
   contactLines: [
     joinDots(profile?.phone, profile?.email),
-    joinDots(profile?.website, profile?.taxId ? `NTN ${profile.taxId}` : ''),
+    // The label the company's country gives its tax number: NTN, TRN, VAT number…
+    joinDots(
+      profile?.website,
+      profile?.taxId
+        ? `${countryByName(profile.address?.country)?.taxIdLabel ?? 'Tax ID'} ${profile.taxId}`
+        : '',
+    ),
   ].filter((l) => l.length > 0),
 });
 
@@ -147,7 +154,7 @@ export const partyForDocument = (
     source?.contactPerson ? `Attn: ${source.contactPerson}` : '',
     ...addressLines(source?.address),
     joinDots(source?.phone, source?.email),
-    source?.taxId ? `NTN ${source.taxId}` : '',
+    source?.taxId ? `Tax ID ${source.taxId}` : '',
   ].filter((l): l is string => !!l && l.length > 0),
   email: source?.email || undefined,
   phone: source?.phone || undefined,

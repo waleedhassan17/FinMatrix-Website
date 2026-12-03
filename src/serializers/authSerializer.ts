@@ -15,6 +15,7 @@ import type {
   UserRole,
 } from '@/types';
 import type { Identity } from '@/store/authSlice';
+import { normalizeCurrency } from '@/utils/currency';
 
 /** The raw signin / /auth/me payload, before we trust any of it. */
 interface RawUser {
@@ -34,7 +35,7 @@ export interface RawAuthPayload {
   pendingKind?: string | null;
   user?: RawUser;
   companyId?: string | null;
-  company?: { id?: string; name?: string; status?: string } | null;
+  company?: { id?: string; name?: string; status?: string; homeCurrency?: string } | null;
   companyStatus?: string | null;
   companyType?: string | null;
   features?: Record<string, boolean> | null;
@@ -69,7 +70,14 @@ export const userSerializer = (raw: RawUser | undefined): AuthUser => ({
 const companySerializer = (
   raw: RawAuthPayload['company'],
 ): CompanyRef | null =>
-  raw?.id ? { id: raw.id, name: raw.name ?? '', status: raw.status ?? '' } : null;
+  raw?.id
+    ? {
+        id: raw.id,
+        name: raw.name ?? '',
+        status: raw.status ?? '',
+        homeCurrency: normalizeCurrency(raw.homeCurrency),
+      }
+    : null;
 
 const isoOrNull = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
 

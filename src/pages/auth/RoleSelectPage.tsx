@@ -38,8 +38,6 @@ function RoleCard({
   onSelect: () => void;
   className?: string;
 }) {
-  const teal = accent === 'teal';
-
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -51,51 +49,27 @@ function RoleCard({
     <div
       role="button"
       tabIndex={0}
+      data-accent={accent}
       onClick={onSelect}
       onKeyDown={onKeyDown}
       className={cn(
-        'group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-border-light bg-surface p-xl text-left shadow-card',
-        'transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-1 hover:shadow-lg',
-        'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
-        teal
-          ? 'hover:border-accent-teal focus-visible:border-accent-teal'
-          : 'hover:border-primary focus-visible:border-primary',
+        'group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-border-light bg-surface p-xl text-left',
+        'transition-colors duration-150 hover:border-primary hover:bg-surface-2 focus-visible:border-primary',
         className,
       )}
     >
-      {/* The icon's tint is the wayfinding: the staff door is teal everywhere
-          it appears, including the sign-in screen it leads to. */}
-      <span
-        className={cn(
-          'flex size-12 items-center justify-center rounded-xl ring-1 ring-inset',
-          teal
-            ? 'bg-accent-teal-tint ring-accent-teal/15'
-            : 'bg-linear-to-br from-primary-50 to-primary-100 ring-primary-200',
-        )}
-      >
-        <Icon
-          className={cn('size-6', teal ? 'text-accent-teal' : 'text-primary')}
-          aria-hidden="true"
-        />
+      {/* One quiet tint for both doors: the titles say which is which. */}
+      <span className="flex size-10 items-center justify-center rounded-lg bg-primary-50">
+        <Icon className="size-5 text-primary" aria-hidden="true" />
       </span>
 
-      <p
-        className={cn(
-          'mt-lg text-overline',
-          teal ? 'text-accent-teal' : 'text-primary',
-        )}
-      >
-        {eyebrow}
-      </p>
+      <p className="mt-lg text-label-md text-text-secondary">{eyebrow}</p>
       <h2 className="mt-xxs text-h2 text-text-primary">{title}</h2>
       <p className="mt-sm flex-1 text-body-md text-text-secondary">{body}</p>
 
-      <span className="mt-lg flex items-center gap-xxs text-label-md text-text-primary">
+      <span className="mt-lg flex items-center gap-xxs text-label-md text-primary">
         Continue
-        <ChevronRight
-          className="size-4 transition-transform group-hover:translate-x-1"
-          aria-hidden="true"
-        />
+        <ChevronRight className="size-4" aria-hidden="true" />
       </span>
     </div>
   );
@@ -115,10 +89,6 @@ export default function RoleSelectPage() {
       width="lg"
       title="How will you use FinMatrix?"
       subtitle="Choose your access."
-      footer={
-        // Inherits the frame's footer colour — this page sits on a dark ground.
-        <span className="text-caption">Powered by FinMatrix Cloud</span>
-      }
     >
       {/* Placed on an explicit grid so the two cards share row 1 — and so share a
           height — while the signup link takes row 2 under the owner card only.
@@ -142,7 +112,7 @@ export default function RoleSelectPage() {
           to="/register"
           className="justify-self-start rounded-sm px-xxs pb-md text-label-md text-primary hover:underline md:col-start-1 md:row-start-2 md:pb-0"
         >
-          New here? Start a business →
+          New here? Start a business
         </Link>
 
         {/* No secondary link under the staff card, and not as a design choice:

@@ -91,7 +91,7 @@ export default function VendorListPage() {
             </div>
             {ctx.row.original.taxId && (
               <div className="truncate text-caption text-text-secondary">
-                NTN {ctx.row.original.taxId}
+                Tax ID {ctx.row.original.taxId}
               </div>
             )}
           </div>

@@ -45,15 +45,8 @@ export function OnboardingShell({
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="relative isolate overflow-hidden surface-mesh-navy text-text-inverse">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 texture-grain opacity-[0.06]"
-        />
+      {/* The app's navy header: flat, like every signed-in header. */}
+      <header className="bg-header text-text-inverse">
 
         <div className="mx-auto max-w-[1040px] px-lg">
           <div className="flex h-[72px] items-center justify-between gap-md">

@@ -124,7 +124,7 @@ export default function TaxRatesPage() {
           </div>
         ) : (rates.data ?? []).length === 0 ? (
           <p className="p-xl text-center text-body-sm text-text-tertiary">
-            No tax rates yet. Add the rates you charge, e.g. GST at 17%.
+            No tax rates yet. Add the rates you charge, such as your standard VAT, GST or sales tax rate.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -214,7 +214,7 @@ export default function TaxRatesPage() {
                 label="Name"
                 value={editing.form.name}
                 onChange={(e) => patch({ name: e.target.value })}
-                placeholder="GST 17%"
+                placeholder="Standard rate"
                 error={shownErrors.name}
                 autoFocus
               />

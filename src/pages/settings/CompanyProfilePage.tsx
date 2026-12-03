@@ -108,7 +108,7 @@ export default function CompanyProfilePage() {
             <div className="mt-md grid gap-md sm:grid-cols-2">
               <Input label="Company name *" value={form.name} onChange={(e) => patch({ name: e.target.value })} error={errors.name} containerClassName="sm:col-span-2" />
               <Input label="Industry" value={form.industry} onChange={(e) => patch({ industry: e.target.value })} />
-              <Input label="Tax ID / NTN" value={form.taxId} onChange={(e) => patch({ taxId: e.target.value })} />
+              <Input label="Tax registration number" value={form.taxId} onChange={(e) => patch({ taxId: e.target.value })} />
               <Input label="Phone" value={form.phone} onChange={(e) => patch({ phone: e.target.value })} inputMode="tel" />
               <Input label="Email" type="email" value={form.email} onChange={(e) => patch({ email: e.target.value })} error={errors.email} />
               <Input label="Website" value={form.website} onChange={(e) => patch({ website: e.target.value })} error={errors.website} placeholder="example.com" containerClassName="sm:col-span-2" />
@@ -147,8 +147,8 @@ export default function CompanyProfilePage() {
             </div>
             <p className="mt-md flex items-start gap-xs text-caption text-text-tertiary">
               <Info className="mt-[1px] size-3 shrink-0" />
-              Recorded on the company. Reports run on the dates you pick, and figures display in
-              Rs — the same as the mobile app.
+              Every amount is kept and shown in the home currency, here and in the mobile app. It
+              can&apos;t change once transactions are recorded.
             </p>
           </Card>
 

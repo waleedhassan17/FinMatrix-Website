@@ -298,8 +298,8 @@ export default function VendorFormPage() {
             )}
           />
           <Input
-            label="Tax ID (NTN)"
-            placeholder="NTN-XXXXXXX-X"
+            label="Tax ID"
+            placeholder="Tax registration number"
             error={errors.taxId?.message}
             {...register('taxId')}
           />

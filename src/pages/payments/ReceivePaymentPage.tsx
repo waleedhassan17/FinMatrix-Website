@@ -46,7 +46,7 @@ import {
   receivePayment,
   settleInvoices,
 } from '@/networks/sales/paymentNetwork';
-import { formatMoney, lakhCroreWords } from '@/utils/money';
+import { formatMoney, amountWords } from '@/utils/money';
 import { paymentFormToPayload, settleInvoicesPayload } from '@/serializers/paymentSerializer';
 
 /** What each kind of credit on account is called. */
@@ -395,7 +395,7 @@ export default function ReceivePaymentPage() {
             error={errors.amount}
             hint={
               [
-                lakhCroreWords(form.amount) ? `= ${lakhCroreWords(form.amount)}` : '',
+                amountWords(form.amount) ? `= ${amountWords(form.amount)}` : '',
                 creditUsed > 0 ? 'Leave empty if credit on account covers what is being settled.' : '',
               ]
                 .filter(Boolean)

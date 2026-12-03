@@ -98,9 +98,12 @@ describe('role selection', () => {
   it('offers a way to start a business under the owner card only', () => {
     setup();
 
-    const links = screen.getAllByRole('link');
-    // Exactly one link on the page, and it is the owner's. A staff member has
-    // nothing to self-serve: /auth/signup refuses role 'staff'.
+    // Exactly one route on the page, and it is the owner's. A staff member has
+    // nothing to self-serve: /auth/signup refuses role 'staff'. (The footer's
+    // Help and Privacy links leave the app; they are not routes.)
+    const links = screen
+      .getAllByRole('link')
+      .filter((a) => !/^(mailto:|https?:)/.test(a.getAttribute('href') ?? ''));
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', '/register');
     expect(links[0]).toHaveTextContent(/start a business/i);

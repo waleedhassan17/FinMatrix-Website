@@ -35,7 +35,7 @@ import { PAYMENT_METHOD_OPTIONS, type ApiPaymentMethod } from '@/models/payment'
 import { getPayableBills, payBills, settleBills } from '@/networks/purchases/billNetwork';
 import { getApPartySummary } from '@/networks/reports/agingNetwork';
 import { payBillsFormToPayload, settleBillsPayload } from '@/serializers/billSerializer';
-import { formatMoney, lakhCroreWords } from '@/utils/money';
+import { formatMoney, amountWords } from '@/utils/money';
 import { invalidateAfterPosting } from '@/features/documents/invalidateAfterPosting';
 
 const emptyForm = (): PayBillsFormData => ({
@@ -399,8 +399,8 @@ export default function PayBillsPage() {
                   placeholder="Each ticked bill in full"
                   error={errors.payAmount || (payAmountTooBig ? `At most ${formatMoney(maxCash)} for the ticked bills` : undefined)}
                   hint={
-                    lakhCroreWords(payAmount)
-                      ? `= ${lakhCroreWords(payAmount)}`
+                    amountWords(payAmount)
+                      ? `= ${amountWords(payAmount)}`
                       : 'Optional: type a sum and it is spread over the ticked bills, oldest first.'
                   }
                   containerClassName="mb-md sm:max-w-[22rem]"

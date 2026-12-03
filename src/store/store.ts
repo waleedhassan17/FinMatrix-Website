@@ -17,11 +17,25 @@ import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 
 import authReducer from './authSlice';
+import { setHomeCurrency } from '@/utils/currency';
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
   },
+});
+
+// Every amount follows the signed-in company's currency (utils/currency.ts).
+// Watching the store covers each way a session arrives — sign-in, the
+// restored session, a refreshed /auth/me — and sign-out, which clears the
+// company and so resets it to the default.
+let appliedCurrency: string | null | undefined;
+store.subscribe(() => {
+  const next = store.getState().auth.company?.homeCurrency ?? null;
+  if (next !== appliedCurrency) {
+    appliedCurrency = next;
+    setHomeCurrency(next);
+  }
 });
 
 export type RootState = ReturnType<typeof store.getState>;

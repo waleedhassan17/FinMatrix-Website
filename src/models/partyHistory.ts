@@ -90,7 +90,7 @@ const FIELD_LABELS: Record<string, string> = {
   contactPerson: 'Contact person',
   email: 'Email',
   phone: 'Phone',
-  taxId: 'Tax ID (NTN)',
+  taxId: 'Tax ID',
   creditLimit: 'Credit limit',
   paymentTerms: 'Payment terms',
   billingAddress: 'Billing address',

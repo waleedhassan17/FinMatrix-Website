@@ -18,6 +18,7 @@ import {
   type FormLineItem,
 } from '@/models/document';
 import type { InventoryItemOption } from '@/networks/inventory/inventoryNetwork';
+import { currencyLabel } from '@/utils/currency';
 
 /**
  * Everything below the header card of a transaction form: line items, the
@@ -251,7 +252,7 @@ export function DocumentFormSections({
           />
           {discountType !== 'none' && (
             <Input
-              label={discountType === 'percent' ? 'Discount (%)' : 'Discount (Rs)'}
+              label={discountType === 'percent' ? 'Discount (%)' : `Discount (${currencyLabel()})`}
               value={discountValue}
               onChange={(e) =>
                 onDiscountValueChange(e.target.value.replace(/[^0-9.]/g, ''))

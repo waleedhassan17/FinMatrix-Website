@@ -6,44 +6,47 @@
 //
 // TWO LAYOUTS, chosen by `width`:
 //
-//   'sm'  SPLIT SCREEN. A dark brand panel (~44%) beside the form. Below `lg` the
-//         panel is hidden and its weight moves into a dark band behind the card,
-//         so a phone gets the same brand presence without a second column.
-//   'lg'  CENTRED on a full-bleed dark ground. The role picker lays two large
-//         cards side by side and needs its full 880px; halving the viewport for a
-//         panel would crush them.
+//   'sm'  SPLIT SCREEN. A flat navy brand panel (~44%) beside the form — the
+//         same navy as the app's headers. Below `lg` the panel is hidden and a
+//         navy band sits behind the top of the card instead.
+//   'lg'  A navy band with the card lifted over its edge. The role picker lays
+//         two large cards side by side and needs its full 880px.
 //
-// `accent` picks the door: navy for the owner, teal for staff. It colours the
-// whole brand panel, so the two portals are unmistakable before a field is read.
-// The submit button stays navy — the product has one action colour.
+// `accent` picks the panel's copy: the owner's door or the staff workspace;
+// the eyebrow above the form title names the portal. One navy throughout: no
+// glows, grid lines or grain, no invented dashboard figures, no coloured
+// stripe on the staff card. The submit button stays navy — the product has one
+// action colour.
 //
 // THE BRAND PANEL IS BOUND BY TWO TESTS, and neither is obvious:
 //
-//   - It contains NO links. roleSelect.test.tsx asserts its page has exactly one;
-//     loginPortals.test.tsx asserts the staff door has none at all.
+//   - It contains NO routes. roleSelect.test.tsx asserts its page has exactly one;
+//     loginPortals.test.tsx asserts the staff door has none at all. The help
+//     and privacy links (AuthLegal) are external — mail and the policy page.
 //   - jsdom applies no CSS, so the `hidden lg:flex` panel is still in the DOM and
 //     its text is still in `textContent`. The staff door bans /forgot/, /sign ?up/,
 //     /create … account/, /invite/, /join/, /new to finmatrix/ and
 //     /start a business/ — and `getByText(/team member portal/i)` throws on a
 //     second match, so the teal panel must not repeat the eyebrow's phrase.
 
-import { Check, ShieldCheck } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
-import { compactMoney } from '@/utils/money';
+
+import { AUTH_LINKS } from './authLinks';
 
 type Accent = 'navy' | 'teal';
 
 const PANEL: Record<Accent, { overline: string; title: string; points: string[] }> = {
   navy: {
-    overline: 'Warehouse & distribution',
+    overline: 'Warehouse and distribution',
     title: 'Your stock and your books, finally the same number.',
     points: [
       'Inventory tied to the ledger',
-      'Maker-checker approvals before anything posts',
-      'Web console and Android app, one set of records',
+      'Approvals before anything posts',
+      'Web and Android, one set of records',
     ],
   },
   teal: {
@@ -57,133 +60,91 @@ const PANEL: Record<Accent, { overline: string; title: string; points: string[] 
   },
 };
 
-/** Grid + grain for any dark surface in this frame. Inert. */
-function DarkTexture() {
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 texture-grain opacity-[0.07]"
-      />
-    </>
-  );
-}
-
-/** Always drawn on a dark ground in this frame. Deliberately not a link. */
+/** Always drawn on the navy ground in this frame. Deliberately not a link. */
 function Wordmark() {
   return <Logo tone="light" />;
 }
 
-/** A small, honest picture of the product — not a claim about anyone's usage. */
-function ProofCard({ teal }: { teal: boolean }) {
-  const rows = teal
-    ? [
-        { label: 'Orders to fulfil', value: '18' },
-        { label: 'Awaiting approval', value: '3' },
-      ]
-    : [
-        { label: 'Stock on hand', value: compactMoney(4820000) },
-        { label: 'Receivables', value: compactMoney(1264500) },
-      ];
-
+/**
+ * © year · Help · Privacy. External only (mail and the policy page), so the
+ * doors' "no route out" rules still hold — see the tests named above.
+ */
+export function AuthLegal({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+  const link =
+    tone === 'dark'
+      ? 'text-white/75 hover:text-white'
+      : 'text-text-secondary hover:text-text-primary';
   return (
-    <div className="rounded-xl border glass-dark p-lg">
-      <div className="flex items-center justify-between">
-        <p className="text-overline text-white/60">{teal ? 'Your queue' : 'Today'}</p>
-        <span className="flex items-center gap-xxs text-caption text-success-bright">
-          <span className="size-1.5 rounded-full bg-success-bright" aria-hidden="true" />
-          In sync
-        </span>
-      </div>
-      <dl className="mt-md grid grid-cols-2 gap-md">
-        {rows.map((row) => (
-          <div key={row.label}>
-            <dt className="text-caption text-white/60">{row.label}</dt>
-            <dd className="mt-xxs text-h2 tabular text-text-inverse">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <p
+      className={cn(
+        'flex flex-wrap items-center gap-x-sm gap-y-xxs text-caption',
+        tone === 'dark' ? 'text-white/55' : 'text-text-tertiary',
+      )}
+    >
+      <span>© {new Date().getFullYear()} FinMatrix</span>
+      <span aria-hidden="true">·</span>
+      <a className={cn('underline-offset-2 hover:underline', link)} href={AUTH_LINKS.help}>
+        Help
+      </a>
+      <span aria-hidden="true">·</span>
+      <a
+        className={cn('underline-offset-2 hover:underline', link)}
+        href={AUTH_LINKS.privacy}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Privacy
+      </a>
+    </p>
   );
 }
 
 function BrandPanel({ accent }: { accent: Accent }) {
-  const teal = accent === 'teal';
   const copy = PANEL[accent];
 
   return (
     <aside
       className={cn(
-        'relative isolate hidden overflow-hidden text-text-inverse',
+        'relative hidden overflow-hidden bg-header text-text-inverse',
         'lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:gap-xxl lg:p-xxxxl',
-        teal ? 'surface-mesh-teal' : 'surface-mesh-navy',
       )}
     >
-      <DarkTexture />
       <Wordmark />
 
-      <div className="max-w-[460px]">
-        <p className={cn('text-overline', teal ? 'text-accent-teal-tint' : 'text-primary-200')}>
-          {copy.overline}
-        </p>
+      <div className="max-w-[440px]">
+        <p className="text-label-md text-white/70">{copy.overline}</p>
         {/* A <p>, not a heading: the page's <h1> is the form's title. */}
-        <p className="mt-md text-display-sm text-text-inverse xl:text-display-md">
-          {copy.title}
-        </p>
+        <p className="mt-sm text-display-sm text-text-inverse">{copy.title}</p>
 
         <ul className="mt-xl flex flex-col gap-md">
           {copy.points.map((point) => (
-            <li
-              key={point}
-              className="flex items-start gap-sm text-body-md text-white/80"
-            >
-              <span className="mt-[1px] flex size-5 shrink-0 items-center justify-center rounded-full bg-white/10">
-                <Check className="size-3 text-success-bright" aria-hidden="true" />
-              </span>
+            <li key={point} className="flex items-start gap-sm text-body-md text-white/80">
+              <Check className="mt-[3px] size-4 shrink-0 text-white/60" aria-hidden="true" />
               {point}
             </li>
           ))}
         </ul>
-
-        <div className="mt-xxl">
-          <ProofCard teal={teal} />
-        </div>
       </div>
 
-      <p className="flex items-center gap-xs text-caption text-white/60">
-        <ShieldCheck className="size-4 shrink-0 text-white/70" aria-hidden="true" />
-        Permissions are enforced on the server, not just hidden in the interface.
-      </p>
+      <AuthLegal tone="dark" />
     </aside>
   );
 }
 
 function CardHeading({
   eyebrow,
-  teal,
   title,
   subtitle,
 }: {
   eyebrow?: ReactNode;
-  teal: boolean;
   title: string;
   subtitle?: ReactNode;
 }) {
   return (
     <>
-      {eyebrow && (
-        <p className={cn('mb-xs text-overline', teal ? 'text-accent-teal' : 'text-primary')}>
-          {eyebrow}
-        </p>
-      )}
+      {eyebrow && <p className="mb-xxs text-label-md text-text-secondary">{eyebrow}</p>}
       <h1 className="text-display-sm text-text-primary">{title}</h1>
-      {subtitle && (
-        <p className="mt-xs text-body-md text-text-secondary">{subtitle}</p>
-      )}
+      {subtitle && <p className="mt-xs text-body-md text-text-secondary">{subtitle}</p>}
     </>
   );
 }
@@ -206,26 +167,30 @@ export function AuthShell({
   accent?: Accent;
   width?: 'sm' | 'lg';
 }) {
-  const teal = accent === 'teal';
-
   if (width === 'lg') {
     return (
-      <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden surface-mesh-navy px-lg py-xxxxl">
-        <DarkTexture />
-
-        <main className="w-full max-w-[880px]">
-          <div className="mb-xl flex justify-center">
+      <div className="flex min-h-screen flex-col bg-background">
+        {/* The app's navy header band, with the card lifted over its edge. */}
+        <div className="bg-header px-lg pt-xl pb-[120px]">
+          <div className="mx-auto max-w-[880px]">
             <Wordmark />
           </div>
+        </div>
 
-          <div className="rounded-2xl border border-white/10 bg-surface p-xl shadow-xl sm:p-xxl">
-            <CardHeading eyebrow={eyebrow} teal={teal} title={title} subtitle={subtitle} />
-            <div className="mt-xl">{children}</div>
+        <main className="-mt-[88px] w-full flex-1 px-lg pb-xxl">
+          <div className="mx-auto max-w-[880px]">
+            <div className="rounded-xl border border-border-light bg-surface p-xl shadow-sm sm:p-xxl">
+              <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
+              <div className="mt-xl">{children}</div>
+            </div>
+
+            {footer && (
+              <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
+            )}
+            <div className="mt-xl flex justify-center">
+              <AuthLegal />
+            </div>
           </div>
-
-          {footer && (
-            <div className="mt-lg text-center text-body-sm text-white/65">{footer}</div>
-          )}
         </main>
       </div>
     );
@@ -235,41 +200,26 @@ export function AuthShell({
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,14fr)]">
       <BrandPanel accent={accent} />
 
-      <main className="relative isolate flex min-h-screen flex-col lg:items-center lg:justify-center lg:px-xxxxl lg:py-xxxl">
-        {/* Phones and tablets: the panel is hidden, so its weight moves into a
-            band behind the top of the card. */}
-        <div
-          className={cn(
-            'relative isolate overflow-hidden px-lg pt-xl pb-[104px] lg:hidden',
-            teal ? 'surface-mesh-teal' : 'surface-mesh-navy',
-          )}
-        >
-          <DarkTexture />
+      <main className="relative flex min-h-screen flex-col lg:items-center lg:justify-center lg:px-xxxxl lg:py-xxxl">
+        {/* Phones and tablets: the panel is hidden, so the app's navy header
+            band sits behind the top of the card instead. */}
+        <div className="bg-header px-lg pt-xl pb-[104px] lg:hidden">
           <Wordmark />
         </div>
 
-        {/* Desktop: a faint dot field, so the form side is a surface too. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 hidden pattern-dots fade-mask-radial lg:block"
-        />
-
         <div className="relative -mt-[72px] w-full px-lg pb-xxl sm:mx-auto sm:max-w-[488px] lg:mt-0 lg:max-w-[440px] lg:px-0 lg:pb-0">
-          <div
-            className={cn(
-              'rounded-2xl border border-border-light bg-surface p-xl shadow-xl sm:p-xxl lg:shadow-lg',
-              teal && 'border-t-4 border-t-accent-teal',
-            )}
-          >
-            <CardHeading eyebrow={eyebrow} teal={teal} title={title} subtitle={subtitle} />
+          <div className="rounded-xl border border-border-light bg-surface p-xl shadow-sm sm:p-xxl">
+            <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
             <div className="mt-xl">{children}</div>
           </div>
 
           {footer && (
-            <div className="mt-lg text-center text-body-sm text-text-secondary">
-              {footer}
-            </div>
+            <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
           )}
+          {/* On a phone the brand panel (and its legal line) is hidden. */}
+          <div className="mt-xl flex justify-center lg:hidden">
+            <AuthLegal />
+          </div>
         </div>
       </main>
     </div>

@@ -33,7 +33,7 @@ export function WhatsappContactFields({
           label="WhatsApp number"
           value={shown}
           onChange={(e) => onChange({ ...state, value: e.target.value, touched: true })}
-          placeholder="0300 1234567"
+          placeholder="With country code, e.g. +971 50 123 4567"
           inputMode="tel"
           error={error ?? undefined}
         />

@@ -49,7 +49,7 @@ import {
 } from '@/store/authSlice';
 import { useAppSelector } from '@/store/store';
 import { initialsOf } from '@/utils/initials';
-import { formatPkPhoneForDisplay } from '@/utils/phone';
+import { formatPhoneForDisplay } from '@/utils/phone';
 
 const pendingLine = (count: number, suffix: string): string =>
   count === 0 ? 'Nothing pending' : `${count} ${count === 1 ? 'request' : 'requests'} ${suffix}`;
@@ -107,7 +107,7 @@ export default function MyAccountPage() {
   };
 
   const name = user?.displayName || user?.username || 'Your account';
-  const phone = user?.phone ? formatPkPhoneForDisplay(user.phone) || user.phone : '';
+  const phone = user?.phone ? formatPhoneForDisplay(user.phone) || user.phone : '';
   // Riders never reach this console; the server refuses their edits anyway.
   const canEdit = !!user && (user.role === 'admin' || user.role === 'staff');
   const canChangePassword = isOwner && !!user?.email;

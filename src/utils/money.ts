@@ -11,6 +11,7 @@
 // Decimal first, so `"1234.565"` and `1234.565` round identically.
 
 import Decimal from 'decimal.js';
+import { currencyPrefix, minorUnits, readsLakhCrore } from './currency';
 
 /** Anything the API might hand us for a monetary column. */
 export type MoneyInput = number | string | Decimal | null | undefined;
@@ -34,30 +35,28 @@ export const toDecimal = (value: MoneyInput): Decimal => {
 export const toNumber = (value: MoneyInput): number => toDecimal(value).toNumber();
 
 /**
- * The app's default currency prefix (src/utils/formatters.ts). It is a prefix
- * string rather than an ISO code because the backend stores it that way.
- */
-export const DEFAULT_CURRENCY = 'Rs ';
-
-/**
- * Format an amount for display: `Rs 1,234.57`, `-Rs 40.00`.
+ * Format an amount for display, in the signed-in company's currency:
+ * `Rs 1,234.57`, `AED 1,234.57`, `JPY 1,235`, `-Rs 40.00`.
  *
- * Matches the app's formatCurrency exactly, including the sign going BEFORE the
- * currency prefix — Intl would put it after, and the two clients would then
- * disagree on every negative figure.
+ * The prefix defaults to the company's (utils/currency.ts: "Rs " for PKR, the
+ * ISO code otherwise), and the decimals are the currency's own. Matches the
+ * app's formatCurrency exactly, including the sign going BEFORE the currency
+ * prefix — Intl would put it after, and the two clients would then disagree on
+ * every negative figure.
  */
 export const formatMoney = (
   amount: MoneyInput,
-  currency: string = DEFAULT_CURRENCY,
+  currency: string = currencyPrefix(),
 ): string => {
   const d = toDecimal(amount);
   const sign = d.isNegative() ? '-' : '';
+  const digits = minorUnits();
   const formatted = d
     .abs()
     .toNumber()
     .toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
     });
   return `${sign}${currency}${formatted}`;
 };
@@ -75,7 +74,7 @@ export const formatAmount = (amount: MoneyInput): string =>
  */
 export const parenNegative = (
   amount: MoneyInput,
-  currency: string = DEFAULT_CURRENCY,
+  currency: string = currencyPrefix(),
 ): string => {
   const d = toDecimal(amount);
   if (!d.isNegative()) return formatMoney(d, currency);
@@ -95,7 +94,7 @@ export const parenNegative = (
  */
 export const compactMoney = (
   amount: MoneyInput,
-  currency: string = DEFAULT_CURRENCY,
+  currency: string = currencyPrefix(),
 ): string => {
   const n = toNumber(amount);
   const sign = n < 0 ? '−' : '';
@@ -119,22 +118,32 @@ export const isBalanced = (debits: MoneyInput[], credits: MoneyInput[]): boolean
   sumMoney(debits).equals(sumMoney(credits));
 
 /**
- * A large amount in the words people here count in — "60 lakh", "1 crore 25
- * lakh", "2 lakh 50 thousand" — shown beside an amount box so a missing or
- * extra zero is caught before it is saved. Null below a thousand, where the
- * figure speaks for itself.
+ * A large amount in words, shown beside an amount box so a missing or extra
+ * zero is caught before it is saved. Null below a thousand, where the figure
+ * speaks for itself.
+ *
+ *   PKR, INR…  "60 lakh", "1 crore 25 lakh", "2 lakh 50 thousand"
+ *   elsewhere  "6 million", "12 million 500 thousand", "250 thousand"
+ *
+ * Mirrors the app's amountWords.
  */
-export const lakhCroreWords = (amount: MoneyInput): string | null => {
+export const amountWords = (amount: MoneyInput): string | null => {
   const value = toDecimal(amount).abs();
   if (value.lessThan(1000)) return null;
-  const crore = value.dividedToIntegerBy(10_000_000);
-  const lakh = value.mod(10_000_000).dividedToIntegerBy(100_000);
-  const thousand = value.mod(100_000).dividedToIntegerBy(1000);
+  const groups: Array<[Decimal, string]> = readsLakhCrore()
+    ? [
+        [value.dividedToIntegerBy(10_000_000), 'crore'],
+        [value.mod(10_000_000).dividedToIntegerBy(100_000), 'lakh'],
+        [value.mod(100_000).dividedToIntegerBy(1000), 'thousand'],
+      ]
+    : [
+        [value.dividedToIntegerBy(1_000_000_000), 'billion'],
+        [value.mod(1_000_000_000).dividedToIntegerBy(1_000_000), 'million'],
+        [value.mod(1_000_000).dividedToIntegerBy(1000), 'thousand'],
+      ];
   const rest = value.mod(1000);
   const parts = [
-    crore.isZero() ? '' : `${crore.toFixed(0)} crore`,
-    lakh.isZero() ? '' : `${lakh.toFixed(0)} lakh`,
-    thousand.isZero() ? '' : `${thousand.toFixed(0)} thousand`,
+    ...groups.map(([n, word]) => (n.isZero() ? '' : `${n.toFixed(0)} ${word}`)),
     rest.isZero() ? '' : rest.toDecimalPlaces(2).toString(),
   ].filter(Boolean);
   return parts.join(' ');

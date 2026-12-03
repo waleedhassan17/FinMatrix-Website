@@ -292,7 +292,7 @@ export default function LoginPage() {
             New to FinMatrix?
           </p>
           <Button variant="secondary" full className="mt-sm" asChild>
-            <Link to="/register">Create a business account →</Link>
+            <Link to="/register">Create a business account</Link>
           </Button>
         </div>
       )}

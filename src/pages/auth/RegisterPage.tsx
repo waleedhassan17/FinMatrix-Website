@@ -24,6 +24,7 @@ import { captureSignupPrefill } from '@/features/launch/signupPrefill';
 import { authRegister } from '@/networks/auth/authNetwork';
 import { setIdentity } from '@/store/authSlice';
 import { useAppDispatch } from '@/store/store';
+import { isValidPhone, MOBILE_MESSAGE } from '@/utils/phone';
 
 /** Exactly the server's rule. Kept beside the hint the form shows. */
 const PASSWORD_RULES = [
@@ -37,7 +38,11 @@ const schema = z
   .object({
     displayName: z.string().trim().min(2, 'Enter your name (2 characters or more).'),
     email: z.string().trim().pipe(z.email('Enter a valid email address.')),
-    phone: z.string().trim(),
+    // Any country's mobile, with its code; a Pakistani local 03… number too.
+    phone: z
+      .string()
+      .trim()
+      .refine((v) => v === '' || isValidPhone(v), MOBILE_MESSAGE),
     password: z
       .string()
       .min(8, 'Use at least 8 characters.')
@@ -149,10 +154,11 @@ export default function RegisterPage() {
         />
 
         <Input
-          label="Phone (optional)"
+          label="Mobile number (optional)"
           type="tel"
           inputMode="tel"
           autoComplete="tel"
+          placeholder="With country code, e.g. +44 7911 123456"
           error={errors.phone?.message}
           {...register('phone')}
         />

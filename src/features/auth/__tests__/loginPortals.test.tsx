@@ -79,11 +79,12 @@ describe('staff portal (/login?role=staff)', () => {
   it('links to no route other than the owner portal switch', () => {
     const { container } = renderLogin('?role=staff');
 
-    // A staff member has nowhere else to go from here, so any <a href> would be
-    // a door onto something they cannot use.
-    const hrefs = [...container.querySelectorAll('a[href]')].map((a) =>
-      a.getAttribute('href'),
-    );
+    // A staff member has nowhere else to go from here, so any route link would
+    // be a door onto something they cannot use. The footer's Help (mailto) and
+    // Privacy (the published policy) leave the app; they are not routes.
+    const hrefs = [...container.querySelectorAll('a[href]')]
+      .map((a) => a.getAttribute('href') ?? '')
+      .filter((href) => !/^(mailto:|https?:)/.test(href));
     expect(hrefs).toEqual([]);
   });
 

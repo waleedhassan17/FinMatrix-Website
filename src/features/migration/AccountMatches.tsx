@@ -24,7 +24,7 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function money(balance: string): string | null {
   const n = Number(balance);
   if (!Number.isFinite(n) || n === 0) return null;
-  const text = Math.abs(n).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const text = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return `${n > 0 ? 'Dr' : 'Cr'} ${text}`;
 }
 

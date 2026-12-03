@@ -85,6 +85,11 @@ export interface CompanyRef {
   name: string;
   /** RAW database value — 'approved', not 'active'. See AccountStatus. */
   status: string;
+  /**
+   * The company's home currency (ISO 4217). Every amount is shown in it —
+   * store.ts hands it to utils/currency.ts. PKR when the server sends none.
+   */
+  homeCurrency?: string;
 }
 
 export interface TokenPair {

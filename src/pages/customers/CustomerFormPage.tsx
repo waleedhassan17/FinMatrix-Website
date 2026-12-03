@@ -32,6 +32,7 @@ import {
   customerToFormData,
   formDataToCustomerPayload,
 } from '@/serializers/customerSerializer';
+import { currencyLabel } from '@/utils/currency';
 
 export default function CustomerFormPage() {
   const { customerId } = useParams<{ customerId: string }>();
@@ -181,8 +182,8 @@ export default function CustomerFormPage() {
             {...register('contactPerson')}
           />
           <Input
-            label="Tax ID (NTN)"
-            placeholder="NTN-XXXXXXX-X"
+            label="Tax ID"
+            placeholder="Tax registration number"
             error={errors.taxId?.message}
             containerClassName="sm:col-span-2"
             {...register('taxId')}
@@ -270,7 +271,7 @@ export default function CustomerFormPage() {
         <SectionHeader title="Credit & terms" />
         <div className="mt-md grid gap-md sm:grid-cols-2">
           <Input
-            label="Credit limit (Rs)"
+            label={`Credit limit (${currencyLabel()})`}
             placeholder="0.00"
             hint="0 means no limit. Past the limit a shipment or invoice needs an advance or the owner's approval."
             inputMode="decimal"

@@ -30,6 +30,14 @@ export interface CompanyDraft {
   email?: string;
   website?: string;
   taxId?: string;
+  /** ISO 4217: the currency the books are kept in. */
+  homeCurrency?: string;
+  /** IANA time zone the business trades in. */
+  timezone?: string;
+  /** What the country calls the tax registration number (NTN, TRN, …). */
+  taxIdLabel?: string;
+  /** 1-12. */
+  fiscalYearStartMonth?: number;
 }
 
 export interface CreatedCompany {

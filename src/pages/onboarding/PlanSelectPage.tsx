@@ -202,7 +202,7 @@ export default function PlanSelectPage() {
                 label="Business phone"
                 type="tel"
                 inputMode="tel"
-                placeholder="0300 1234567"
+                placeholder="With country code, e.g. +971 4 123 4567"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
               />

@@ -26,6 +26,7 @@ import { ApiError } from '@/networks/network/apiHelpers';
 import { getApPartySummary, getArPartySummary } from '@/networks/reports/agingNetwork';
 import type { PartySummary, PartySummaryCredit } from '@/serializers/reportSerializers';
 import { compactMoney, formatMoney } from '@/utils/money';
+import { currencyPrefix } from '@/utils/currency';
 
 export type SummaryPartyRecord =
   | { type: 'customer'; record: Customer }
@@ -56,7 +57,7 @@ const PAY_FROM_SUMMARY = {
  * The exact figure is in the cell's title and on every row below.
  */
 const stripAmount = (amount: number): string =>
-  amount >= 1_000_000 ? compactMoney(amount) : `Rs ${Math.max(1, Math.round(amount)).toLocaleString('en-US')}`;
+  amount >= 1_000_000 ? compactMoney(amount) : `${currencyPrefix()}${Math.max(1, Math.round(amount)).toLocaleString('en-US')}`;
 
 const CREDIT_PATH: Record<PartySummaryCredit['kind'], string> = {
   payment: '/payments',

@@ -1,14 +1,19 @@
 // ═══════════════════════════════════════════════════════
-// FinMatrix — Pakistani phone validation + normalisation
+// FinMatrix — Phone validation + normalisation (any country)
 // ═══════════════════════════════════════════════════════
-// Mirror of the backend's src/common/validation/phone.ts (and of the app's
-// src/utils/phone.ts, which this is copied from). Keep the three in
-// sync: the client validates so the user gets an instant, friendly message
-// in the form, and normalises so the server is only ever sent the canonical
-// shape it stores — +92XXXXXXXXXX (E.164, e.g. +923124890176).
+// Mirror of the backend's src/common/validation/phone.ts and the app's
+// src/utils/phone.ts (this is a copy). Keep the three in sync:
+// the client validates so the user gets an instant, friendly message in the
+// form, and normalises so the server is only ever sent the canonical shape it
+// stores — E.164 (+<country code><number>, e.g. +971501234567).
 //
-// Accepts every way a Pakistani number is actually typed:
+// FinMatrix serves businesses in any country. Pakistani numbers keep their
+// strict mobile/landline rules and every way they are typed:
 //   03124890176 · +923124890176 · 923124890176 · 0312-4890176 · +92 312 4890176
+// Any other country's number is valid E.164; the registration forms build it
+// from a dial-code picker and the national number (joinPhone).
+
+import { COUNTRIES } from '../config/countries';
 
 /** Canonical mobile: +92 3XX XXXXXXX (Pakistani mobiles always start with 3). */
 const PK_MOBILE_CANONICAL = /^\+923\d{9}$/;
@@ -83,3 +88,97 @@ export const PK_MOBILE_MESSAGE =
 /** The message to show when a field accepting landlines fails. */
 export const PK_PHONE_MESSAGE =
   'Enter a valid Pakistani phone number (e.g. 0312 3456789 or 042 35761234)';
+
+// ── Any country ────────────────────────────────────────────────────────────
+
+/** Any country's number: "+", then 7-15 digits, never starting with 0. */
+const E164 = /^\+[1-9]\d{6,14}$/;
+
+/**
+ * Reduce what the user typed to E.164. Like normalizePkPhone, plus the
+ * international dialling prefix: "00 971 50…" is "+971 50…". A bare local
+ * number starting with 0 is still read as Pakistani, as it always was.
+ */
+export function normalizePhone(raw: string | null | undefined): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const stripped = raw.replace(/[\s\-().]/g, '');
+  if (stripped === '') return undefined;
+  if (/^00[1-9]\d+$/.test(stripped)) return `+${stripped.slice(2)}`;
+  return normalizePkPhone(stripped);
+}
+
+/**
+ * True for a valid number from any country. +92 numbers must pass the
+ * Pakistani rules (mobile only unless `allowLandline`); every other country's
+ * number must be E.164.
+ */
+export function isValidPhone(
+  raw: string | null | undefined,
+  opts: { allowLandline?: boolean } = {},
+): boolean {
+  const n = normalizePhone(raw);
+  if (!n) return false;
+  if (n.startsWith('+92')) {
+    return PK_MOBILE_CANONICAL.test(n) || (!!opts.allowLandline && PK_LANDLINE_CANONICAL.test(n));
+  }
+  return E164.test(n);
+}
+
+/** Dial codes, longest first, so "+1 868" (Trinidad) is not read as "+1". */
+const DIAL_CODES = [...new Set(COUNTRIES.map(c => c.dialCode))].sort((a, b) => b.length - a.length);
+
+/** Countries where the national number keeps its leading 0 after the code. */
+const KEEPS_TRUNK_ZERO = new Set(['+39', '+378', '+379']);
+
+/**
+ * A dial code ("+971") and the number as typed locally ("050 123 4567") →
+ * E.164 ("+971501234567"). The local trunk 0 is dropped, as it is when
+ * dialling from abroad (Italy keeps it). Undefined when no number was typed.
+ */
+export function joinPhone(dialCode: string, national: string | null | undefined): string | undefined {
+  let digits = (national ?? '').replace(/\D/g, '');
+  if (!digits) return undefined;
+  const code = dialCode.startsWith('+') ? dialCode : `+${dialCode}`;
+  // Someone may type the whole international number into the local box.
+  const codeDigits = code.slice(1);
+  if ((national ?? '').trim().startsWith('+') && digits.startsWith(codeDigits)) {
+    digits = digits.slice(codeDigits.length);
+  }
+  if (!KEEPS_TRUNK_ZERO.has(code)) digits = digits.replace(/^0+/, '');
+  return `${code}${digits}`;
+}
+
+/**
+ * A stored number split back into the dial code and the local part, for a
+ * form that edits it: "+971501234567" → { dialCode: "+971", national:
+ * "501234567" }. A number that matches no code keeps `fallbackDialCode`.
+ */
+export function splitPhone(
+  raw: string | null | undefined,
+  fallbackDialCode: string,
+): { dialCode: string; national: string } {
+  const n = normalizePhone(raw);
+  if (!n || !n.startsWith('+')) return { dialCode: fallbackDialCode, national: (raw ?? '').trim() };
+  // The fallback first: "+1" is shared by the US, Canada and the Caribbean.
+  if (n.startsWith(fallbackDialCode)) return { dialCode: fallbackDialCode, national: n.slice(fallbackDialCode.length) };
+  const code = DIAL_CODES.find(c => n.startsWith(c));
+  return code ? { dialCode: code, national: n.slice(code.length) } : { dialCode: fallbackDialCode, national: n };
+}
+
+/**
+ * A stored number for display: Pakistani numbers in the local form people
+ * know ("0312 4890176"), every other country as "+971 501234567".
+ */
+export function formatPhoneForDisplay(raw: string | null | undefined): string {
+  const n = normalizePhone(raw);
+  if (!n) return '';
+  if (n.startsWith('+92')) return formatPkPhoneForDisplay(n);
+  const code = DIAL_CODES.find(c => n.startsWith(c));
+  return code && E164.test(n) ? `${code} ${n.slice(code.length)}` : raw ?? '';
+}
+
+/** The message to show when a mobile-only field fails. */
+export const MOBILE_MESSAGE = 'Enter a valid mobile number, with its country code if outside Pakistan';
+
+/** The message to show when a field accepting landlines fails. */
+export const PHONE_MESSAGE = 'Enter a valid phone number, with its country code if outside Pakistan';
