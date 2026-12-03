@@ -1,7 +1,8 @@
 import { Document, Image, Page, Text, View } from '@react-pdf/renderer';
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 
 import type { DocCompany, DocParty, DocStamp, DocTotal } from '@/features/documents/documentModel';
+import { sheetLayout, type SheetLayout } from '@/features/pdf/paper';
 import { pdfColor, pdfSize, pdfStyles as s, pdfWeight } from '@/features/pdf/pdfTheme';
 import { formatMoney } from '@/utils/money';
 
@@ -11,6 +12,19 @@ export const embeddableLogo = (logo: string | null | undefined): string | null =
   if (/^data:image\/(png|jpe?g);base64,/i.test(logo)) return logo;
   if (/^https:\/\/.+\.(png|jpe?g)(\?.*)?$/i.test(logo)) return logo;
   return null;
+};
+
+/**
+ * A half sheet keeps the full sheet's width — the same columns fit — and
+ * tightens the vertical spacing, so a short document fits half a page. The
+ * parts below read it from here rather than through every template's props.
+ */
+const CompactContext = createContext(false);
+
+/** A gap: its full-page value, or the tighter one on a half sheet. */
+const useGap = () => {
+  const compact = useContext(CompactContext);
+  return (full: number, half: number) => (compact ? half : full);
 };
 
 const initials = (name: string): string =>
@@ -38,8 +52,9 @@ export function PdfFile({
 }
 
 /**
- * One A4 sheet: brand rule, letterhead, the content, a status stamp, and a
- * footer that repeats on every page with "Page x of y".
+ * One sheet — A4 or Letter, full or half — with the brand rule, letterhead,
+ * the content, a status stamp, and a footer that repeats on every page with
+ * "Page x of y".
  */
 export function PdfSheet({
   company,
@@ -48,6 +63,7 @@ export function PdfSheet({
   subtitle,
   stamp,
   generatedAt,
+  layout = sheetLayout(),
   children,
 }: {
   company: DocCompany;
@@ -56,20 +72,30 @@ export function PdfSheet({
   subtitle?: string;
   stamp?: DocStamp | null;
   generatedAt: string;
+  layout?: SheetLayout;
   children: ReactNode;
 }) {
+  const { compact } = layout;
+  const gap = (full: number, half: number) => (compact ? half : full);
+  const logoSize = gap(46, 34);
   const logo = embeddableLogo(company.logo);
   const stampColor =
     stamp?.tone === 'success' ? pdfColor.success : stamp?.tone === 'danger' ? pdfColor.danger : pdfColor.faint;
 
   return (
-    <Page size="A4" style={s.page} wrap>
+    <Page size={layout.page} style={[s.page, compact ? { paddingTop: 26, paddingBottom: 40 } : {}]} wrap>
       <View fixed style={s.topBar} />
 
       {stamp && (
         <View
           fixed
-          style={{ position: 'absolute', top: 330, left: 0, right: 0, alignItems: 'center' }}
+          style={{
+            position: 'absolute',
+            top: Math.round(layout.page[1] * 0.392),
+            left: 0,
+            right: 0,
+            alignItems: 'center',
+          }}
         >
           <Text
             style={{
@@ -88,15 +114,15 @@ export function PdfSheet({
       )}
 
       {/* Letterhead */}
-      <View style={[s.spaceBetween, { marginBottom: 18, alignItems: 'flex-start' }]}>
+      <View style={[s.spaceBetween, { marginBottom: gap(18, 10), alignItems: 'flex-start' }]}>
         <View style={[s.row, { maxWidth: 300, alignItems: 'flex-start' }]}>
           {logo ? (
-            <Image src={logo} style={{ width: 46, height: 46, objectFit: 'contain', marginRight: 10 }} />
+            <Image src={logo} style={{ width: logoSize, height: logoSize, objectFit: 'contain', marginRight: 10 }} />
           ) : (
             <View
               style={{
-                width: 42,
-                height: 42,
+                width: logoSize - 4,
+                height: logoSize - 4,
                 borderRadius: 6,
                 backgroundColor: pdfColor.brand,
                 marginRight: 10,
@@ -150,11 +176,11 @@ export function PdfSheet({
         </View>
       </View>
 
-      <View style={[s.rule, { marginBottom: 16 }]} />
+      <View style={[s.rule, { marginBottom: gap(16, 9) }]} />
 
-      {children}
+      <CompactContext.Provider value={compact}>{children}</CompactContext.Provider>
 
-      <View fixed style={s.footer}>
+      <View fixed style={[s.footer, compact ? { bottom: 14 } : {}]}>
         <Text>
           {company.name} · Generated with FinMatrix · {generatedAt}
         </Text>
@@ -172,8 +198,9 @@ export function PdfPartyAndMeta({
   party?: DocParty | null;
   meta: { label: string; value: string }[];
 }) {
+  const gap = useGap();
   return (
-    <View style={[s.spaceBetween, { marginBottom: 18, alignItems: 'flex-start' }]}>
+    <View style={[s.spaceBetween, { marginBottom: gap(18, 9), alignItems: 'flex-start' }]}>
       <View style={{ maxWidth: 280 }}>
         {party ? (
           <>
@@ -255,12 +282,13 @@ export function PdfTable({
   rows: PdfTableRow[];
   emphasis?: boolean;
 }) {
+  const gap = useGap();
   let zebra = 0;
   // The first column that holds text: where the sub-line and the indent go,
   // so a leading photo column does not take them.
   const textCol = Math.max(0, columns.findIndex((c) => !c.image));
   return (
-    <View style={{ marginBottom: 14 }}>
+    <View style={{ marginBottom: gap(14, 8) }}>
       {/* `fixed` inside the table's own View: react-pdf repeats a fixed child
           on every page its parent breaks across, so a statement that runs to a
           second page keeps its column headings — and only this table's pages
@@ -300,7 +328,7 @@ export function PdfTable({
             style={[
               s.row,
               {
-                paddingVertical: row.grand ? 6 : emphasis ? 5 : 4,
+                paddingVertical: row.grand ? gap(6, 4) : emphasis ? gap(5, 3) : gap(4, 2.5),
                 paddingHorizontal: 6,
                 backgroundColor: row.grand ? pdfColor.brandTint : band ? pdfColor.band : pdfColor.paper,
                 borderBottomWidth: plain ? 0.5 : 0,
@@ -356,9 +384,10 @@ export function PdfTable({
 
 /** The totals block, right-aligned. */
 export function PdfTotals({ totals }: { totals: DocTotal[] }) {
+  const gap = useGap();
   if (totals.length === 0) return null;
   return (
-    <View wrap={false} style={{ alignSelf: 'flex-end', width: 230, marginBottom: 16 }}>
+    <View wrap={false} style={{ alignSelf: 'flex-end', width: 230, marginBottom: gap(16, 8) }}>
       {totals.map((t) => (
         <View key={t.label}>
           {t.dividerBefore && <View style={[s.rule, { marginVertical: 4 }]} />}
@@ -366,7 +395,7 @@ export function PdfTotals({ totals }: { totals: DocTotal[] }) {
             style={[
               s.spaceBetween,
               {
-                paddingVertical: t.grand ? 5 : 2,
+                paddingVertical: t.grand ? gap(5, 3) : gap(2, 1),
                 paddingHorizontal: t.grand ? 7 : 0,
                 backgroundColor: t.grand ? pdfColor.brandTint : pdfColor.paper,
                 borderRadius: 3,
@@ -401,10 +430,11 @@ export function PdfTotals({ totals }: { totals: DocTotal[] }) {
 }
 
 export function PdfNotes({ notes }: { notes: { title: string; text: string }[] }) {
+  const gap = useGap();
   const visible = notes.filter((n) => n.text.trim().length > 0);
   if (visible.length === 0) return null;
   return (
-    <View style={{ marginBottom: 14 }}>
+    <View style={{ marginBottom: gap(14, 6) }}>
       {visible.map((n) => (
         <View key={n.title} wrap={false} style={{ marginBottom: 8 }}>
           <Text style={s.overline}>{n.title}</Text>
@@ -417,9 +447,10 @@ export function PdfNotes({ notes }: { notes: { title: string; text: string }[] }
 
 /** Signature lines at the foot of documents that are signed off on paper. */
 export function PdfSignatures({ labels }: { labels: string[] }) {
+  const gap = useGap();
   if (labels.length === 0) return null;
   return (
-    <View wrap={false} style={[s.row, { marginTop: 36, justifyContent: 'space-between' }]}>
+    <View wrap={false} style={[s.row, { marginTop: gap(36, 22), justifyContent: 'space-between' }]}>
       {labels.map((label) => (
         <View key={label} style={{ width: 170 }}>
           <View style={[s.rule, { marginBottom: 4 }]} />

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, SectionHeader } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { PrintingCard } from '@/features/settings/PrintingCard';
 import { SettingsTabs } from '@/features/settings/SettingsTabs';
 import {
   CURRENCY_OPTIONS,
@@ -87,7 +88,7 @@ export default function CompanyProfilePage() {
       <div>
         <h1 className="text-h2 text-text-primary">Company profile</h1>
         <p className="text-body-sm text-text-secondary">
-          The name, contact details and address printed on your invoices and payslips.
+          The name, contact details and address printed on your invoices and payslips, and how they print.
         </p>
       </div>
 
@@ -152,7 +153,7 @@ export default function CompanyProfilePage() {
             </p>
           </Card>
 
-          <div className="flex justify-end gap-sm pb-xl">
+          <div className="flex justify-end gap-sm">
             {draft && (
               <Button type="button" variant="secondary" onClick={() => setDraft(null)}>
                 Discard changes
@@ -165,6 +166,9 @@ export default function CompanyProfilePage() {
           </div>
         </form>
       )}
+
+      {/* Its own card, saved as each choice is made — not part of the profile form. */}
+      <PrintingCard className="mb-xl max-w-3xl" />
     </div>
   );
 }

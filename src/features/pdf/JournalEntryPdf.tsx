@@ -7,12 +7,22 @@ import {
   PdfSignatures,
   PdfTable,
 } from '@/features/pdf/components';
+import type { SheetLayout } from '@/features/pdf/paper';
 import { formatMoney } from '@/utils/money';
 
 const statusLabel = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** A journal entry on paper: dated lines in balanced debit and credit columns. */
-export function JournalEntryPdf({ doc, generatedAt }: { doc: JournalEntryDocument; generatedAt: string }) {
+export function JournalEntryPdf({
+  doc,
+  generatedAt,
+  layout,
+}: {
+  doc: JournalEntryDocument;
+  generatedAt: string;
+  /** The company's sheet. A4 when not given. */
+  layout?: SheetLayout;
+}) {
   const rows = [
     ...doc.lines.map((l) => ({
       cells: [
@@ -36,6 +46,7 @@ export function JournalEntryPdf({ doc, generatedAt }: { doc: JournalEntryDocumen
         number={doc.reference}
         stamp={doc.stamp}
         generatedAt={generatedAt}
+        layout={layout}
       >
         <PdfPartyAndMeta
           party={null}

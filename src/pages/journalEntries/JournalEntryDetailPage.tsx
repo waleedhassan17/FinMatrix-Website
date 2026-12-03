@@ -171,7 +171,7 @@ export default function JournalEntryDetailPage() {
               )}
               <DocumentActions
                 document={doc.share}
-                getPdf={() => journalEntryPdfBlob(doc)}
+                getPdf={(setup) => journalEntryPdfBlob(doc, setup)}
                 cacheKey={[entry.id, entry.updatedAt, entry.status, company.name, company.logo].join('|')}
               />
               <MoreActionsMenu

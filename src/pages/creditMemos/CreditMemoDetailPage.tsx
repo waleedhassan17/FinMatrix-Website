@@ -19,6 +19,7 @@ import { creditMemoDocument } from '@/features/documents/documentBuilders';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SALES_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { useDocumentCompany, useDocumentCustomer } from '@/features/documents/useDocumentContext';
 import { DocumentActions } from '@/features/share/DocumentActions';
@@ -178,7 +179,9 @@ export default function CreditMemoDetailPage() {
 
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc)}
+                getPdf={(setup) => documentPdfBlob(doc, { setup })}
+                sizes={SALES_SIZES}
+                salesDocument
                 cacheKey={[memo.id, memo.updatedAt, memo.status, company.name, company.logo, customer?.id].join('|')}
               />
 

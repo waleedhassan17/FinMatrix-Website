@@ -16,6 +16,7 @@ import { vendorCreditDocument } from '@/features/documents/documentBuilders';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { useDocumentCompany, useDocumentVendor } from '@/features/documents/useDocumentContext';
 import { useVendorOptions } from '@/features/documents/useDocumentPickers';
@@ -183,7 +184,8 @@ export default function VendorCreditDetailPage() {
 
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc)}
+                getPdf={(setup) => documentPdfBlob(doc, { setup })}
+                sizes={SHEET_SIZES}
                 cacheKey={[credit.id, credit.updatedAt, credit.status, company.name, company.logo, vendor?.id].join('|')}
               />
 

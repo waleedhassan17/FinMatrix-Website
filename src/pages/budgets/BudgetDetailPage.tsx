@@ -143,7 +143,7 @@ export default function BudgetDetailPage() {
             {printable && (
               <DocumentActions
                 document={printable.share}
-                getPdf={() => reportPdfBlob(printable.pdf)}
+                getPdf={(setup) => reportPdfBlob(printable.pdf, setup)}
                 cacheKey={[b.id, vs.dataUpdatedAt, budget.dataUpdatedAt, company.name, company.logo].join('|')}
               />
             )}

@@ -9,13 +9,40 @@ import {
   PdfTotals,
   type PdfColumn,
 } from '@/features/pdf/components';
+import type { SheetLayout } from '@/features/pdf/paper';
 import { formatMoney } from '@/utils/money';
 
 const quantity = (n: number | null): string =>
   n === null ? '' : n.toLocaleString('en-US', { maximumFractionDigits: 3 });
 
 /** Invoices, estimates, orders, bills and credits — any priced document. */
-export function TransactionPdf({ doc, generatedAt }: { doc: DocumentModel; generatedAt: string }) {
+export function TransactionPdf({
+  doc,
+  generatedAt,
+  layout,
+}: {
+  doc: DocumentModel;
+  generatedAt: string;
+  /** The sheet, full or half. A4 full page when not given. */
+  layout?: SheetLayout;
+}) {
+  return (
+    <PdfFile title={`${doc.kind} ${doc.number}`.trim()} author={doc.company.name}>
+      <TransactionSheet doc={doc} generatedAt={generatedAt} layout={layout} />
+    </PdfFile>
+  );
+}
+
+/** One priced document's sheet — several of them make a batch. */
+export function TransactionSheet({
+  doc,
+  generatedAt,
+  layout,
+}: {
+  doc: DocumentModel;
+  generatedAt: string;
+  layout?: SheetLayout;
+}) {
   // A photo column only when some line has a photo — never an empty one.
   const withPhotos = doc.lines.some((l) => !!l.photo);
   const columns: PdfColumn[] = [
@@ -46,21 +73,20 @@ export function TransactionPdf({ doc, generatedAt }: { doc: DocumentModel; gener
   }));
 
   return (
-    <PdfFile title={`${doc.kind} ${doc.number}`.trim()} author={doc.company.name}>
-      <PdfSheet
-        company={doc.company}
-        kind={doc.kind}
-        number={doc.number}
-        stamp={doc.stamp}
-        generatedAt={generatedAt}
-      >
-        <PdfPartyAndMeta party={doc.party} meta={doc.meta} />
-        <PdfTable columns={columns} rows={rows} />
-        <PdfTotals totals={doc.totals} />
-        <PdfNotes notes={doc.notes} />
-        <PdfSignatures labels={doc.signatures} />
-      </PdfSheet>
-    </PdfFile>
+    <PdfSheet
+      company={doc.company}
+      kind={doc.kind}
+      number={doc.number}
+      stamp={doc.stamp}
+      generatedAt={generatedAt}
+      layout={layout}
+    >
+      <PdfPartyAndMeta party={doc.party} meta={doc.meta} />
+      <PdfTable columns={columns} rows={rows} />
+      <PdfTotals totals={doc.totals} />
+      <PdfNotes notes={doc.notes} />
+      <PdfSignatures labels={doc.signatures} />
+    </PdfSheet>
   );
 }
 

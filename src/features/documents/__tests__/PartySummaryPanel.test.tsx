@@ -12,6 +12,10 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+// The page size comes from the store and the company's settings; a full page here.
+vi.mock('@/features/pdf/usePrintSetup', () => ({
+  usePrintSetup: () => ({ setup: { sheet: 'a4', size: 'full', halfPagePaper: 'shared' }, choose: () => undefined }),
+}));
 vi.mock('@/features/documents/useDocumentContext', () => ({
   useDocumentCompany: () => ({ name: 'Warehouse Co', logo: null, addressLines: [], contactLines: [] }),
 }));

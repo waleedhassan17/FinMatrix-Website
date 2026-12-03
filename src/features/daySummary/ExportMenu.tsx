@@ -13,7 +13,9 @@ import {
 } from '@/components/ui/DropdownMenu';
 import { generatedStamp, reportPdfBlob } from '@/features/documents/documentPdf';
 import type { DocCompany } from '@/features/documents/documentModel';
+import { FULL_ONLY } from '@/features/pdf/paper';
 import { downloadBlob, printBlob } from '@/features/pdf/renderPdf';
+import { usePrintSetup } from '@/features/pdf/usePrintSetup';
 import type { ReportSection } from '@/features/reports/reportPdfTable';
 
 /**
@@ -52,6 +54,8 @@ export function ExportMenu({
   label?: string;
 }) {
   const [busy, setBusy] = useState(false);
+  // A full page on the company's sheet (A4, or Letter in the US).
+  const { setup } = usePrintSetup({ kind: title, allowed: FULL_ONLY });
 
   const pdf = async () =>
     reportPdfBlob({
@@ -65,7 +69,7 @@ export function ExportMenu({
         { label: 'Generated', value: generatedStamp() },
       ],
       sections: await sections(),
-    });
+    }, setup);
 
   const run = async (what: 'pdf' | 'print') => {
     setBusy(true);

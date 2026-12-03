@@ -503,7 +503,7 @@ function StatementTab({ vendor }: { vendor: Vendor }) {
         {statement && (
           <DocumentActions
             document={statement.share}
-            getPdf={() => reportPdfBlob(statement.pdf)}
+            getPdf={(setup) => reportPdfBlob(statement.pdf, setup)}
             cacheKey={[vendor.id, startDate, endDate, dataUpdatedAt, company.name, company.logo].join('|')}
           />
         )}

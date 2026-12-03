@@ -1,6 +1,8 @@
 import {
+  Check,
   ChevronDown,
   Download,
+  FileText,
   Loader2,
   Mail,
   MessageCircle,
@@ -20,7 +22,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu';
+import { printNote } from '@/features/documents/documentPdf';
+import { FULL_ONLY, SIZE_LABEL, sizeHint, type DocumentSize, type PrintSetup } from '@/features/pdf/paper';
 import { downloadBlob, printBlob } from '@/features/pdf/renderPdf';
+import { usePrintSetup } from '@/features/pdf/usePrintSetup';
 import {
   canShareFiles,
   mailtoUrl,
@@ -40,8 +45,18 @@ type Busy = 'print' | 'download' | 'share' | null;
 export interface DocumentActionsProps {
   /** What the document is — drives the filename, message and recipients. */
   document: ShareableDocument;
-  /** Produce the PDF. Called lazily and cached against `cacheKey`. */
-  getPdf: () => Promise<Blob>;
+  /**
+   * Produce the PDF at the size and on the sheet `setup` names. Called lazily
+   * and cached against `cacheKey` and the setup.
+   */
+  getPdf: (setup: PrintSetup) => Promise<Blob>;
+  /**
+   * The sizes this document can print at. More than one shows a size menu;
+   * left out, the document prints full-page on the company's sheet.
+   */
+  sizes?: readonly DocumentSize[];
+  /** Invoices, payment receipts and credit memos follow the company's default sales size. */
+  salesDocument?: boolean;
   /** Changes whenever the document does (id + updatedAt), so a stale PDF is never reused. */
   cacheKey: string;
   disabled?: boolean;
@@ -71,16 +86,22 @@ export function DocumentActions({
   disabled,
   compact = false,
   connect,
+  sizes = FULL_ONLY,
+  salesDocument = false,
 }: DocumentActionsProps) {
   const [busy, setBusy] = useState<Busy>(null);
   const cache = useRef<{ key: string; blob: Promise<Blob> } | null>(null);
+  const noted = useRef(new WeakSet<Blob>());
   const shareFiles = useMemo(() => canShareFiles(), []);
   const filename = pdfFilename(doc);
+  const { setup, choose } = usePrintSetup({ kind: doc.kind, allowed: sizes, salesDocument });
+  const setupKey = `${setup.sheet}|${setup.size}|${setup.halfPagePaper}`;
 
   const pdf = (): Promise<Blob> => {
-    if (!cache.current || cache.current.key !== cacheKey) {
-      const blob = getPdf();
-      cache.current = { key: cacheKey, blob };
+    const key = `${cacheKey}|${setupKey}`;
+    if (!cache.current || cache.current.key !== key) {
+      const blob = getPdf(setup);
+      cache.current = { key, blob };
       // A failed render must not be cached.
       blob.catch(() => {
         if (cache.current?.blob === blob) cache.current = null;
@@ -92,7 +113,14 @@ export function DocumentActions({
   const run = async (kind: Exclude<Busy, null>, action: (blob: Blob) => void | Promise<void>) => {
     setBusy(kind);
     try {
-      await action(await pdf());
+      const blob = await pdf();
+      // Said once per PDF: a half page that did not fit printed full-page.
+      const note = printNote(blob);
+      if (note && !noted.current.has(blob)) {
+        noted.current.add(blob);
+        toast.info(note);
+      }
+      await action(blob);
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
       toast.error('Could not prepare the PDF', {
@@ -152,6 +180,46 @@ export function DocumentActions({
 
   return (
     <div className="flex items-center gap-xs">
+      {sizes.length > 1 && !compact && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={disabled || busy !== null}
+              aria-label={`Paper size: ${SIZE_LABEL[setup.size]}`}
+              className={buttonClass}
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{SIZE_LABEL[setup.size]}</span>
+              <ChevronDown className="hidden size-3.5 sm:inline" aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-72">
+            <DropdownMenuLabel>Paper size</DropdownMenuLabel>
+            {sizes.map((size) => (
+              <DropdownMenuItem
+                key={size}
+                role="menuitemradio"
+                aria-checked={size === setup.size}
+                icon={
+                  <Check
+                    className={cn('text-primary', size === setup.size ? 'visible' : 'invisible')}
+                    aria-hidden="true"
+                  />
+                }
+                onSelect={() => choose(size)}
+              >
+                <span className="flex flex-col">
+                  {SIZE_LABEL[size]}
+                  <span className="text-caption text-text-tertiary">{sizeHint(size, setup.halfPagePaper)}</span>
+                </span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+
       <Button
         variant="secondary"
         size="sm"

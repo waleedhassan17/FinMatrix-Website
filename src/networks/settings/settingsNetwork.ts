@@ -3,9 +3,8 @@
 // ═══════════════════════════════════════════════════════
 // Owner only in this console.
 //
-// Company profile → the COMPANY record (GET/PATCH /companies/:id). The alias
-// PATCH /settings/company-profile catches its own failures and answers with
-// the body you sent, so a save that never happened looks like one that did.
+// Company profile → the COMPANY record (GET/PATCH /companies/:id), not the
+// /settings/company-profile alias.
 //
 // Team → /settings/users, every route @Roles('admin') + @RequiresFeature
 // ('multiUser'). Accounts are deactivated, never deleted: the ledger names

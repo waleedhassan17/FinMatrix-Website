@@ -1,6 +1,7 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { MessageStatusTicks } from '@/features/messaging/MessageStatusTicks';
 import { useConnect } from '@/features/messaging/useConnect';
+import { BatchPrintBar } from '@/features/invoices/BatchPrintBar';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Clock, Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -104,10 +105,58 @@ export default function InvoiceListPage() {
     [invoices, tab],
   );
 
+  // Invoices ticked for printing together (BatchPrintBar).
+  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
+  const toggle = (id: string) =>
+    setSelected((s) => {
+      const next = new Set(s);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const allShown = rows.length > 0 && rows.every((r) => selected.has(r.id));
+  const someShown = rows.some((r) => selected.has(r.id));
+  const toggleShown = () =>
+    setSelected((s) => {
+      const next = new Set(s);
+      for (const r of rows) {
+        if (allShown) next.delete(r.id);
+        else next.add(r.id);
+      }
+      return next;
+    });
+
   // FinMatrix Connect: a WhatsApp ticks column while Connect is on.
   const { enabled: connectOn } = useConnect();
   const columns = useMemo(
     () => [
+      columnHelper.display({
+        id: 'select',
+        header: () => (
+          <input
+            type="checkbox"
+            className="size-4 accent-primary align-middle"
+            aria-label={allShown ? 'Clear the selection' : 'Select every invoice shown'}
+            checked={allShown}
+            ref={(el) => {
+              if (el) el.indeterminate = someShown && !allShown;
+            }}
+            onChange={toggleShown}
+          />
+        ),
+        meta: { className: 'w-10' },
+        cell: (ctx) => (
+          <input
+            type="checkbox"
+            className="size-4 accent-primary align-middle"
+            aria-label={`Select ${ctx.row.original.invoiceNumber || 'invoice'} for printing`}
+            checked={selected.has(ctx.row.original.id)}
+            // The row opens the invoice; ticking the box must not.
+            onClick={(e) => e.stopPropagation()}
+            onChange={() => toggle(ctx.row.original.id)}
+          />
+        ),
+      }),
       columnHelper.accessor('invoiceNumber', {
         header: 'Number',
         cell: (ctx) => (
@@ -153,7 +202,8 @@ export default function InvoiceListPage() {
           ]
         : []),
     ],
-    [connectOn],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- toggle/toggleShown only close over these
+    [connectOn, selected, allShown, someShown, rows],
   ) as never;
 
   return (
@@ -221,6 +271,8 @@ export default function InvoiceListPage() {
           </p>
         </Card>
       </div>
+
+      {selected.size > 0 && <BatchPrintBar ids={[...selected]} onClear={() => setSelected(new Set())} />}
 
       <DataTable
         columns={columns}

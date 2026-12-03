@@ -479,7 +479,7 @@ function StatementTab({ customer }: { customer: Customer }) {
         {statement && (
           <DocumentActions
             document={statement.share}
-            getPdf={() => reportPdfBlob(statement.pdf)}
+            getPdf={(setup) => reportPdfBlob(statement.pdf, setup)}
             cacheKey={[customer.id, startDate, endDate, dataUpdatedAt, company.name, company.logo].join('|')}
           />
         )}

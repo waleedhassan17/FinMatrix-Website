@@ -158,7 +158,7 @@ export function ReportShell({
             {pdf ? (
               <DocumentActions
                 document={{ kind: title, period: pdf.periodLabel, companyName: company.name }}
-                getPdf={() =>
+                getPdf={(setup) =>
                   reportPdfBlob({
                     title,
                     periodLabel: pdf.periodLabel,
@@ -175,7 +175,7 @@ export function ReportShell({
                       { label: 'Generated', value: generatedStamp() },
                     ],
                     sections: pdf.build(),
-                  })
+                  }, setup)
                 }
                 cacheKey={[title, pdf.cacheKey, company.name, company.logo].join('|')}
                 disabled={!hasData || isRefetching}

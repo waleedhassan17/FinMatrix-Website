@@ -13,6 +13,7 @@ import { AmountSummary } from '@/features/documents/AmountSummary';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { billPaymentAdviceDocument } from '@/features/documents/receiptBuilders';
 import { useDocumentCompany } from '@/features/documents/useDocumentContext';
 import { DocumentActions } from '@/features/share/DocumentActions';
@@ -107,7 +108,8 @@ export default function PaymentReceiptPage() {
           <div className="flex flex-wrap items-center gap-xs">
             <DocumentActions
               document={doc.share}
-              getPdf={() => documentPdfBlob(doc)}
+              getPdf={(setup) => documentPdfBlob(doc, { setup })}
+              sizes={SHEET_SIZES}
               cacheKey={[state.reference, state.total, state.paymentDate, company.name, company.logo].join('|')}
               connect={state.paymentId ? { docType: 'bill_payment', docId: state.paymentId, event: 'remittance' } : undefined}
             />

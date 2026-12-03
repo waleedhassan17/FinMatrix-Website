@@ -125,7 +125,7 @@ export default function ReconciliationDetailPage() {
             {printable && (
               <DocumentActions
                 document={printable.share}
-                getPdf={() => reportPdfBlob(printable.pdf)}
+                getPdf={(setup) => reportPdfBlob(printable.pdf, setup)}
                 cacheKey={[r.id, detail.dataUpdatedAt, accountLabel, company.name, company.logo].join('|')}
               />
             )}

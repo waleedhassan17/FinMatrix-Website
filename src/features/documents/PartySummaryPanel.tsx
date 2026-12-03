@@ -125,7 +125,7 @@ export function PartySummaryPanel({ open, onOpenChange, party }: PartySummaryPan
             )}
             <DocumentActions
               document={doc.share}
-              getPdf={() => reportPdfBlob(doc.pdf)}
+              getPdf={(setup) => reportPdfBlob(doc.pdf, setup)}
               cacheKey={`${type}:${record.id}:${query.dataUpdatedAt}`}
               disabled={!sendable}
             />

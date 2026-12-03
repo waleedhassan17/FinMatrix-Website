@@ -5,9 +5,8 @@
 // to each team member.
 //
 // The profile is written to the COMPANY record (PATCH /companies/:id) — the
-// identity printed on invoices, statements and payslips. The alias route
-// PATCH /settings/company-profile swallows failures and reports success, so
-// it is never used.
+// identity printed on invoices, statements and payslips — not through the
+// /settings/company-profile alias.
 
 import { meetsPasswordPolicy } from '@/utils/password';
 import { CURRENCIES } from '@/config/countries';

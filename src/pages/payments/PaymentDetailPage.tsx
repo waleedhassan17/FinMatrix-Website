@@ -17,6 +17,7 @@ import { AmountSummary } from '@/features/documents/AmountSummary';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SALES_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { paymentReceiptDocument } from '@/features/documents/receiptBuilders';
 import { useDocumentCompany, useDocumentCustomer } from '@/features/documents/useDocumentContext';
@@ -114,7 +115,9 @@ export default function PaymentDetailPage() {
               )}
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc)}
+                getPdf={(setup) => documentPdfBlob(doc, { setup })}
+                sizes={SALES_SIZES}
+                salesDocument
                 cacheKey={[payment.id, payment.amount, payment.allocated, company.name, company.logo, customer?.id].join('|')}
                 connect={{ docType: 'payment', docId: payment.id, event: 'payment_received' }}
               />

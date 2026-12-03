@@ -19,6 +19,7 @@ import { invoiceDocument } from '@/features/documents/documentBuilders';
 import { docDate, dueLabel } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SALES_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import {
   useDocumentCompany,
@@ -274,7 +275,9 @@ export default function InvoiceDetailPage() {
               )}
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc, { linePhotos: inventoryEnabled })}
+                getPdf={(setup) => documentPdfBlob(doc, { linePhotos: inventoryEnabled, setup })}
+                sizes={SALES_SIZES}
+                salesDocument
                 cacheKey={[invoice.id, invoice.updatedAt, invoice.status, company.name, company.logo, customer?.id].join('|')}
                 connect={editable ? undefined : { docType: 'invoice', docId: invoice.id, event: 'invoice_issued' }}
               />

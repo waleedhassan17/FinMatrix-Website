@@ -26,6 +26,7 @@ import { salesOrderDocument } from '@/features/documents/documentBuilders';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { useDocumentCompany, useDocumentCustomer } from '@/features/documents/useDocumentContext';
 import { CreditLimitDialog } from '@/features/customers/CreditLimitDialog';
@@ -298,7 +299,8 @@ export default function SalesOrderDetailPage() {
 
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc, { linePhotos: inventoryEnabled })}
+                getPdf={(setup) => documentPdfBlob(doc, { linePhotos: inventoryEnabled, setup })}
+                sizes={SHEET_SIZES}
                 cacheKey={[order.id, order.updatedAt, order.status, company.name, company.logo, customer?.id].join('|')}
               />
 

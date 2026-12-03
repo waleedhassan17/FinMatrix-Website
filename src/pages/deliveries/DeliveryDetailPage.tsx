@@ -15,6 +15,7 @@ import { DeliveryStatusBadge, DutyDot, PriorityBadge } from '@/features/delivery
 import { invalidateDeliveries } from '@/features/delivery/invalidateDeliveries';
 import { useRiders } from '@/features/delivery/useRiders';
 import { reportPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { deliveryNoteDocument } from '@/features/documents/operationsDocuments';
 import { useDocumentCompany } from '@/features/documents/useDocumentContext';
 import { DocumentActions } from '@/features/share/DocumentActions';
@@ -234,7 +235,8 @@ export default function DeliveryDetailPage() {
                 and the customer to sign — no prices. */}
             <DocumentActions
               document={note.share}
-              getPdf={() => reportPdfBlob(note.pdf)}
+              getPdf={(setup) => reportPdfBlob(note.pdf, setup)}
+              sizes={SHEET_SIZES}
               cacheKey={[d.id, d.status, query.dataUpdatedAt, riderLabel(rider), company.name, company.logo].join('|')}
             />
             <MoreActionsMenu

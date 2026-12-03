@@ -25,6 +25,7 @@ import { estimateDocument } from '@/features/documents/documentBuilders';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { useDocumentCompany, useDocumentCustomer } from '@/features/documents/useDocumentContext';
 import { DocumentActions } from '@/features/share/DocumentActions';
@@ -268,7 +269,8 @@ export default function EstimateDetailPage() {
 
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc, { linePhotos: inventoryEnabled })}
+                getPdf={(setup) => documentPdfBlob(doc, { linePhotos: inventoryEnabled, setup })}
+                sizes={SHEET_SIZES}
                 cacheKey={[estimate.id, estimate.updatedAt, estimate.status, company.name, company.logo, customer?.id].join('|')}
               />
 

@@ -29,6 +29,7 @@ import { purchaseOrderDocument } from '@/features/documents/documentBuilders';
 import { docDate } from '@/features/documents/documentModel';
 import { DocumentPaper } from '@/features/documents/DocumentPaper';
 import { documentPdfBlob } from '@/features/documents/documentPdf';
+import { SHEET_SIZES } from '@/features/pdf/paper';
 import { PartyCard } from '@/features/documents/PartyCard';
 import { useDocumentCompany, useDocumentVendor } from '@/features/documents/useDocumentContext';
 import { ReceiveItemsPanel } from '@/features/purchaseOrders/ReceiveItemsPanel';
@@ -299,7 +300,8 @@ export default function PODetailPage() {
 
               <DocumentActions
                 document={doc.share}
-                getPdf={() => documentPdfBlob(doc)}
+                getPdf={(setup) => documentPdfBlob(doc, { setup })}
+                sizes={SHEET_SIZES}
                 cacheKey={[po.id, po.updatedAt, po.status, company.name, company.logo, vendor?.id].join('|')}
               />
 

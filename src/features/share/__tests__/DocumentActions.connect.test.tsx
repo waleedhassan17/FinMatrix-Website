@@ -22,6 +22,10 @@ vi.mock('@/networks/messaging/messagingNetwork', () => ({
   logManualShare: vi.fn(),
 }));
 vi.mock('@/features/pdf/renderPdf', () => ({ downloadBlob: vi.fn(), printBlob: vi.fn() }));
+// The page size comes from the store and the company's settings; a full page here.
+vi.mock('@/features/pdf/usePrintSetup', () => ({
+  usePrintSetup: () => ({ setup: { sheet: 'a4', size: 'full', halfPagePaper: 'shared' }, choose: vi.fn() }),
+}));
 
 import { DocumentActions } from '@/features/share/DocumentActions';
 import { logManualShare, sendMessage } from '@/networks/messaging/messagingNetwork';
