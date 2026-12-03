@@ -58,10 +58,8 @@ function RoleCard({
         className,
       )}
     >
-      {/* One quiet tint for both doors: the titles say which is which. */}
-      <span className="flex size-10 items-center justify-center rounded-lg bg-primary-50">
-        <Icon className="size-5 text-primary" aria-hidden="true" />
-      </span>
+      {/* A plain icon: the titles say which door is which. */}
+      <Icon className="size-6 text-text-secondary" aria-hidden="true" />
 
       <p className="mt-lg text-label-md text-text-secondary">{eyebrow}</p>
       <h2 className="mt-xxs text-h2 text-text-primary">{title}</h2>

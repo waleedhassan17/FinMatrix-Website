@@ -6,11 +6,12 @@
 //
 // TWO LAYOUTS, chosen by `width`:
 //
-//   'sm'  SPLIT SCREEN. A flat navy brand panel (~44%) beside the form — the
-//         same navy as the app's headers. Below `lg` the panel is hidden and a
-//         navy band sits behind the top of the card instead.
-//   'lg'  A navy band with the card lifted over its edge. The role picker lays
-//         two large cards side by side and needs its full 880px.
+//   'sm'  SPLIT SCREEN on a desktop: a flat navy brand panel (~44%) beside the
+//         form card — the same navy as the app's headers. On a phone: a slim
+//         navy brand bar, and the form straight on the white page below it
+//         (no card, nothing overlapping) — as the mobile app draws it.
+//   'lg'  A slim navy brand bar over the page. The role picker lays two large
+//         cards side by side and needs its full 880px.
 //
 // `accent` picks the panel's copy: the owner's door or the staff workspace;
 // the eyebrow above the form title names the portal. One navy throughout: no
@@ -170,24 +171,22 @@ export function AuthShell({
   if (width === 'lg') {
     return (
       <div className="flex min-h-screen flex-col bg-background">
-        {/* The app's navy header band, with the card lifted over its edge. */}
-        <div className="bg-header px-lg pt-xl pb-[120px]">
-          <div className="mx-auto max-w-[880px]">
+        {/* The app's navy header as a slim brand bar. */}
+        <div className="bg-header px-lg">
+          <div className="mx-auto flex h-[64px] max-w-[880px] items-center">
             <Wordmark />
           </div>
         </div>
 
-        <main className="-mt-[88px] w-full flex-1 px-lg pb-xxl">
+        <main className="w-full flex-1 px-lg py-xxl">
           <div className="mx-auto max-w-[880px]">
-            <div className="rounded-xl border border-border-light bg-surface p-xl shadow-sm sm:p-xxl">
-              <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
-              <div className="mt-xl">{children}</div>
-            </div>
+            <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
+            <div className="mt-xl">{children}</div>
 
             {footer && (
               <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
             )}
-            <div className="mt-xl flex justify-center">
+            <div className="mt-xxl flex justify-center">
               <AuthLegal />
             </div>
           </div>
@@ -197,18 +196,19 @@ export function AuthShell({
   }
 
   return (
-    <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,14fr)]">
+    <div className="min-h-screen bg-surface lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,14fr)] lg:bg-background">
       <BrandPanel accent={accent} />
 
-      <main className="relative flex min-h-screen flex-col lg:items-center lg:justify-center lg:px-xxxxl lg:py-xxxl">
-        {/* Phones and tablets: the panel is hidden, so the app's navy header
-            band sits behind the top of the card instead. */}
-        <div className="bg-header px-lg pt-xl pb-[104px] lg:hidden">
+      <main className="flex min-h-screen flex-col lg:items-center lg:justify-center lg:px-xxxxl lg:py-xxxl">
+        {/* Phones and tablets: the panel is hidden; a slim navy brand bar
+            takes its place, and the form sits on the white page below it. */}
+        <div className="flex h-[56px] items-center bg-header px-lg lg:hidden">
           <Wordmark />
         </div>
 
-        <div className="relative -mt-[72px] w-full px-lg pb-xxl sm:mx-auto sm:max-w-[488px] lg:mt-0 lg:max-w-[440px] lg:px-0 lg:pb-0">
-          <div className="rounded-xl border border-border-light bg-surface p-xl shadow-sm sm:p-xxl">
+        <div className="w-full px-lg pt-xl pb-xxl sm:mx-auto sm:max-w-[488px] lg:max-w-[440px] lg:p-0">
+          {/* A card only beside the desktop panel; on a phone the form is the page. */}
+          <div className="lg:rounded-xl lg:border lg:border-border-light lg:bg-surface lg:p-xxl lg:shadow-sm">
             <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
             <div className="mt-xl">{children}</div>
           </div>
