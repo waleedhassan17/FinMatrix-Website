@@ -58,10 +58,15 @@ describe('/join is gone and stays gone', () => {
 });
 
 describe('the ungated surface', () => {
-  it('is the landing page and nothing else', () => {
+  it('is the landing page and the three legal pages, nothing else', () => {
     // Everything else — including /login — sits under SessionGate so the axios
     // client's session handlers are registered before anything can 401.
-    expect(UNGATED).toEqual(['/']);
+    //
+    // The legal pages are the deliberate exception: Google Play and Meta open
+    // them without an account, they are prerendered at build time, and they
+    // make no API calls. Outside the gate, the browser's first render matches
+    // the prerendered HTML instead of flashing the boot splash over it.
+    expect(UNGATED).toEqual(['/', '/privacy', '/terms', '/data-deletion']);
   });
 });
 
@@ -76,6 +81,7 @@ describe('the public (pre-auth) routes', () => {
       '/forgot-password',
       '/verify-email',
       '/privacy',
+      '/terms',
       '/data-deletion',
     ];
 

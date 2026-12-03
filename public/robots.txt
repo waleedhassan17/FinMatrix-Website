@@ -1,6 +1,9 @@
-# The public site is the landing page; everything else sits behind sign-in.
+# The public site is the landing page and the legal pages; everything else
+# sits behind sign-in.
 User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /account
 Disallow: /settings
+
+Sitemap: https://finmatrix.crontechnologies.com/sitemap.xml

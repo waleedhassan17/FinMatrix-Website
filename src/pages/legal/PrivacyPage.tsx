@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL_PRIMARY } from '@/features/landing/constants';
+import { COMPANY_NAME, COMPANY_WEBSITE, CONTACT_EMAIL_PRIMARY } from '@/features/landing/constants';
 
 import { LegalLayout, LegalSection } from './LegalLayout';
 
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     </a>
   );
   return (
-    <LegalLayout title="Privacy policy" updated="6 November 2026">
+    <LegalLayout title="Privacy policy" updated="3 December 2026">
       <p>
         FinMatrix provides accounting, inventory, purchasing, payroll and delivery software to businesses, through our
         website, web app, mobile app and WhatsApp messaging (together, &ldquo;FinMatrix&rdquo;). This policy explains
@@ -25,6 +25,13 @@ export default function PrivacyPage() {
       </p>
 
       <LegalSection title="Who is responsible for your information">
+        <p>
+          FinMatrix is provided by{' '}
+          <a className="text-primary underline" href={COMPANY_WEBSITE}>
+            {COMPANY_NAME}
+          </a>
+          , which you can reach at {email}.
+        </p>
         <p>
           FinMatrix is responsible for the information it needs to run your account, such as your sign-in details and
           your company&apos;s subscription.

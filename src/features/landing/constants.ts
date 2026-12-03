@@ -1,53 +1,61 @@
 // ═══════════════════════════════════════════════════════
-// FinMatrix — public contact details
+// FinMatrix — public company and contact details
 // ═══════════════════════════════════════════════════════
-// A LIST, not the support@/sales@ split that stood here before. Those addresses
-// were on a domain nobody owns yet, so every one of them bounced. Two addresses
-// that work beat two that look tidier and go nowhere.
+// THE ONE PLACE these live. FinMatrix is a product of Cron Technologies and is
+// published on Google Play under that developer name, so every public page —
+// the landing footer and FAQ, /privacy, /terms, /data-deletion, the sign-in
+// footer — and the JSON-LD in index.html (injected from here by vite.config.ts)
+// must show exactly these details, the same ones given in the Play Console
+// trader declaration. Change them here and nowhere else.
 //
-// THE PAGE SAYS NOTHING ABOUT WHO IS BEHIND THEM. An earlier draft introduced
-// these as the founders' addresses; that is a fact the company knows about
-// itself and does not announce. Naming the size of the team is not a thing
-// enterprise software does on its contact card, and a buyer is asking where to
-// write, not how many people will read it.
-//
-// NO NAMES HERE ON PURPOSE either. Only addresses were given, and a person's
-// name guessed from the local part of their email is not something to publish.
+// NO POSTAL ADDRESS AND NO PERSON'S NAME. The company is the contact; nothing
+// here names who answers. When a postal address is published, set
+// COMPANY_ADDRESS below — <CompanyAddress /> renders nothing while it is empty,
+// and shows it on every page that renders it once it is set.
 
-/** Both addresses, in the order they should be listed. Either reaches a person. */
-export const CONTACT_EMAILS = [
-  'waleedhassansfd@gmail.com',
-  'zaidvirk49@gmail.com',
-] as const;
+/** The company that provides FinMatrix. */
+export const COMPANY_NAME = 'Cron Technologies';
 
-/** Where a single link has to go — the FAQ card's headline address. */
-export const CONTACT_EMAIL_PRIMARY = CONTACT_EMAILS[0];
+/** The company's address for everything public. Spelled exactly as registered. */
+export const COMPANY_EMAIL = 'crontechnolgies@gmail.com';
+
+/** The business phone and WhatsApp, in E.164. */
+export const COMPANY_PHONE = '+923124890176';
+
+/** The same number grouped for reading. */
+export const COMPANY_PHONE_DISPLAY = '+92 312 489 0176';
+
+/** The company's own website. */
+export const COMPANY_WEBSITE = 'https://www.crontechnologies.com';
+
+/** Where FinMatrix itself lives — the origin for canonical URLs and the JSON-LD. */
+export const PRODUCT_SITE = 'https://finmatrix.crontechnologies.com';
 
 /**
- * Recipient list for a `mailto:`.
- *
- * RFC 6068 allows a comma-separated `to`, and every mail client in use honours
- * it, so one demo request arrives with both founders on it rather than being
- * routed to whichever of us the visitor happened to pick.
+ * The company's postal address. Empty on purpose until one is published:
+ * <CompanyAddress /> renders nothing while this is empty.
  */
+export const COMPANY_ADDRESS: string = '';
+
+// ── The names the pages already import ────────────────────────────────────
+
+/** Every public contact address, in display order. One: the company's. */
+export const CONTACT_EMAILS = [COMPANY_EMAIL] as const;
+
+/** Where a single link has to go — the legal pages, the FAQ card. */
+export const CONTACT_EMAIL_PRIMARY = COMPANY_EMAIL;
+
+/** Recipient list for a `mailto:`. */
 export const CONTACT_EMAILS_MAILTO = CONTACT_EMAILS.join(',');
 
-/**
- * WhatsApp, in E.164 with the country code.
- *
- * It was stored and displayed as a local Pakistani mobile ('03124890176',
- * shown as '0312 4890176'), which only resolves for a reader already in
- * Pakistan — the exact reader this page is no longer written for. The number is
- * unchanged; only its form is.
- */
-export const CONTACT_WHATSAPP = '+923124890176';
+/** WhatsApp, in E.164 with the country code. The business number. */
+export const CONTACT_WHATSAPP = COMPANY_PHONE;
 
-/** The same number grouped for reading: +92 312 489 0176. */
-export const CONTACT_WHATSAPP_DISPLAY = '+92 312 489 0176';
+/** The same number grouped for reading. */
+export const CONTACT_WHATSAPP_DISPLAY = COMPANY_PHONE_DISPLAY;
 
 /**
- * Where the company is. Kept, and kept quiet — in the footer rather than the
- * hero. A vendor whose location cannot be established anywhere reads as evasive
- * to anyone running diligence; a vendor that leads with it reads as local-only.
+ * Where the company works from, stated quietly in the footer rather than the
+ * hero. Not an address — a region.
  */
 export const COMPANY_ORIGIN = 'Built in Pakistan · Working worldwide';

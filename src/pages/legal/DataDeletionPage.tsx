@@ -18,7 +18,7 @@ export default function DataDeletionPage() {
     </a>
   );
   return (
-    <LegalLayout title="Deleting your data" updated="6 November 2026">
+    <LegalLayout title="Deleting your data" updated="3 December 2026">
       <LegalSection title="If you have a FinMatrix account">
         <ol className={steps}>
           <li>

@@ -1,8 +1,9 @@
 // ═══════════════════════════════════════════════════════
 // FinMatrix Web — Footer
 // ═══════════════════════════════════════════════════════
-// The darkest step of the page's navy ramp, with the grid pattern fading in
-// from the top so the footer reads as a surface rather than a black bar.
+// The product's dark navy. Says who provides FinMatrix — Cron Technologies —
+// and how to reach the company, with the details from constants.ts (the same
+// ones as the Google Play trader declaration).
 //
 // Every link goes somewhere real. A footer full of href="#" placeholders looks
 // complete in a screenshot and is broken the moment anyone clicks.
@@ -11,8 +12,11 @@ import { Globe2, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { Logo } from '@/components/brand/Logo';
+import { CompanyAddress } from '@/features/landing/CompanyAddress';
 import {
+  COMPANY_NAME,
   COMPANY_ORIGIN,
+  COMPANY_WEBSITE,
   CONTACT_EMAILS,
   CONTACT_WHATSAPP,
   CONTACT_WHATSAPP_DISPLAY,
@@ -73,16 +77,8 @@ export function LandingFooter() {
             <p id="footer-contact" className="text-overline text-white/45">
               Contact
             </p>
-            {/* Email first, WhatsApp under it. The order is the point: a chat
-                app as a company's primary channel reads as a sole trader, and
-                the named individual that used to head this list read the same
-                way. WhatsApp stays because it is a real support channel in
-                several of these markets.
-
-                Two addresses, neither labelled "sales" or "support", because
-                that split would be a fiction the first reply contradicts — and
-                nothing here says who is behind them. Who answers is not the
-                visitor's business; that they get an answer is. */}
+            {/* The company's email first, its business WhatsApp under it. No
+                person is named: the company is the contact. */}
             <ul className="mt-md flex flex-col gap-sm">
               {CONTACT_EMAILS.map((email) => (
                 <li key={email}>
@@ -107,6 +103,7 @@ export function LandingFooter() {
                   <span className="tabular">{CONTACT_WHATSAPP_DISPLAY}</span>
                 </a>
               </li>
+
               <li className="mt-xs flex flex-wrap items-center gap-x-md gap-y-xs">
                 <Link to="/get-started" className={linkClass}>
                   Sign in
@@ -116,14 +113,25 @@ export function LandingFooter() {
                 </Link>
               </li>
             </ul>
+            {/* Renders nothing until constants.ts has an address. */}
+            <CompanyAddress className="mt-md text-body-sm not-italic text-white/65" />
           </nav>
         </div>
 
         <div className="mt-xxxl flex flex-col gap-sm border-t border-white/10 pt-lg md:flex-row md:items-center md:justify-between">
           <p className="flex flex-wrap items-center gap-x-md gap-y-xs text-caption text-white/50">
-            <span>© {new Date().getFullYear()} FinMatrix. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()}{' '}
+              <a href={COMPANY_WEBSITE} className="underline-offset-2 hover:text-text-inverse hover:underline">
+                {COMPANY_NAME}
+              </a>
+              . FinMatrix is a product of {COMPANY_NAME}.
+            </span>
             <Link to="/privacy" className="hover:text-text-inverse">
               Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-text-inverse">
+              Terms
             </Link>
             <Link to="/data-deletion" className="hover:text-text-inverse">
               Data deletion

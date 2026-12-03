@@ -17,6 +17,9 @@ import {
   SessionGate,
 } from '@/features/auth/SessionGate';
 import LandingPage from '@/pages/LandingPage';
+import DataDeletionPage from '@/pages/legal/DataDeletionPage';
+import PrivacyPage from '@/pages/legal/PrivacyPage';
+import TermsPage from '@/pages/legal/TermsPage';
 import { reportError } from '@/app/observability';
 import {
   AccountStatusPage,
@@ -126,8 +129,6 @@ import {
   VendorFormPage,
   VendorListPage,
   VerifyEmailPage,
-  PrivacyPage,
-  DataDeletionPage,
   BookDemoPage,
 } from '@/app/lazyPages';
 import { AppLayout } from '@/features/shell/AppLayout';
@@ -231,6 +232,18 @@ export const router = createBrowserRouter([
   // carries its own — this is the page a first-time visitor sees.
   { path: '/', element: <LandingPage />, errorElement: <RouteError /> },
 
+  // ── The legal pages, OUTSIDE SessionGate and eagerly imported ──────────
+  //
+  // Google Play and Meta's WhatsApp Business Platform open these URLs without
+  // an account, and they are prerendered at build time (scripts/prerender.mjs)
+  // so they read without JavaScript. They make no API calls, so they need no
+  // session; and as eager siblings of `/` the browser's first render is the
+  // page itself — the same markup as the prerendered HTML — rather than the
+  // gate's boot splash and a lazy-chunk spinner flashing over the text.
+  { path: '/privacy', element: <PrivacyPage />, errorElement: <RouteError /> },
+  { path: '/terms', element: <TermsPage />, errorElement: <RouteError /> },
+  { path: '/data-deletion', element: <DataDeletionPage />, errorElement: <RouteError /> },
+
   {
     element: <Root />,
     // Catches every lazy route outside AppLayout, mirroring the <Suspense> in
@@ -260,11 +273,8 @@ export const router = createBrowserRouter([
       },
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
       { path: '/verify-email', element: <VerifyEmailPage /> },
-      // Public on purpose: Meta (WhatsApp) and app stores need these URLs.
-      { path: '/privacy', element: <PrivacyPage /> },
       // Book a demo: public, no login. Every demo link points here.
       { path: '/book-demo', element: <BookDemoPage /> },
-      { path: '/data-deletion', element: <DataDeletionPage /> },
 
       // The company is gated. Outside RequireActiveCompany, or it would
       // redirect to itself forever — and outside RequireAuth too, because a

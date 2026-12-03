@@ -38,6 +38,8 @@ import type { ReactNode } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
 
+import { COMPANY_NAME } from '@/features/landing/constants';
+
 import { AUTH_LINKS } from './authLinks';
 
 type Accent = 'navy' | 'teal';
@@ -84,7 +86,7 @@ export function AuthLegal({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
         tone === 'dark' ? 'text-white/55' : 'text-text-tertiary',
       )}
     >
-      <span>© {new Date().getFullYear()} FinMatrix</span>
+      <span>© {new Date().getFullYear()} {COMPANY_NAME}</span>
       <span aria-hidden="true">·</span>
       <a className={cn('underline-offset-2 hover:underline', link)} href={AUTH_LINKS.help}>
         Help
