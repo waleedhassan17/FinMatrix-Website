@@ -7,11 +7,12 @@
 // TWO LAYOUTS, chosen by `width`:
 //
 //   'sm'  SPLIT SCREEN on a desktop: a flat navy brand panel (~44%) beside the
-//         form card — the same navy as the app's headers. On a phone: a slim
-//         navy brand bar, and the form straight on the white page below it
-//         (no card, nothing overlapping) — as the mobile app draws it.
-//   'lg'  A slim navy brand bar over the page. The role picker lays two large
-//         cards side by side and needs its full 880px.
+//         form card — the same navy as the app's headers. On a phone: the navy
+//         header with the logo and the page title, and the form straight on
+//         the white page below it (no card, nothing overlapping) — as the
+//         mobile app draws it.
+//   'lg'  The navy header with the logo and the title, over the page. The role
+//         picker lays two large cards side by side and needs its full 880px.
 //
 // `accent` picks the panel's copy: the owner's door or the staff workspace;
 // the eyebrow above the form title names the portal. One navy throughout: no
@@ -132,20 +133,55 @@ function BrandPanel({ accent }: { accent: Accent }) {
   );
 }
 
+/**
+ * The page title. `onNavy` draws it white for the navy header; `navyOnPhone`
+ * draws it white on a phone (where it sits in the navy header) and dark on a
+ * desktop (where it sits in the form card). Rendered once either way — the
+ * portal tests find each label exactly once.
+ */
 function CardHeading({
   eyebrow,
   title,
   subtitle,
+  tone = 'page',
 }: {
   eyebrow?: ReactNode;
   title: string;
   subtitle?: ReactNode;
+  tone?: 'page' | 'onNavy' | 'navyOnPhone';
 }) {
+  const light = tone === 'onNavy';
+  const phone = tone === 'navyOnPhone';
   return (
     <>
-      {eyebrow && <p className="mb-xxs text-label-md text-text-secondary">{eyebrow}</p>}
-      <h1 className="text-display-sm text-text-primary">{title}</h1>
-      {subtitle && <p className="mt-xs text-body-md text-text-secondary">{subtitle}</p>}
+      {eyebrow && (
+        <p
+          className={cn(
+            'mb-xxs text-label-md',
+            light ? 'text-white/75' : phone ? 'text-white/75 lg:text-text-secondary' : 'text-text-secondary',
+          )}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <h1
+        className={cn(
+          'text-display-sm',
+          light ? 'text-text-inverse' : phone ? 'text-text-inverse lg:text-text-primary' : 'text-text-primary',
+        )}
+      >
+        {title}
+      </h1>
+      {subtitle && (
+        <p
+          className={cn(
+            'mt-xs text-body-md',
+            light ? 'text-white/70' : phone ? 'text-white/70 lg:text-text-secondary' : 'text-text-secondary',
+          )}
+        >
+          {subtitle}
+        </p>
+      )}
     </>
   );
 }
@@ -171,17 +207,21 @@ export function AuthShell({
   if (width === 'lg') {
     return (
       <div className="flex min-h-screen flex-col bg-background">
-        {/* The app's navy header as a slim brand bar. */}
-        <div className="bg-header px-lg">
-          <div className="mx-auto flex h-[64px] max-w-[880px] items-center">
-            <Wordmark />
+        {/* The app's navy header, carrying the page title. */}
+        <header className="bg-header px-lg pb-xxl">
+          <div className="mx-auto max-w-[880px]">
+            <div className="flex h-[64px] items-center">
+              <Wordmark />
+            </div>
+            <div className="mt-md">
+              <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} tone="onNavy" />
+            </div>
           </div>
-        </div>
+        </header>
 
         <main className="w-full flex-1 px-lg py-xxl">
           <div className="mx-auto max-w-[880px]">
-            <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
-            <div className="mt-xl">{children}</div>
+            {children}
 
             {footer && (
               <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
@@ -200,25 +240,29 @@ export function AuthShell({
       <BrandPanel accent={accent} />
 
       <main className="flex min-h-screen flex-col lg:items-center lg:justify-center lg:px-xxxxl lg:py-xxxl">
-        {/* Phones and tablets: the panel is hidden; a slim navy brand bar
-            takes its place, and the form sits on the white page below it. */}
-        <div className="flex h-[56px] items-center bg-header px-lg lg:hidden">
-          <Wordmark />
-        </div>
-
-        <div className="w-full px-lg pt-xl pb-xxl sm:mx-auto sm:max-w-[488px] lg:max-w-[440px] lg:p-0">
-          {/* A card only beside the desktop panel; on a phone the form is the page. */}
+        <div className="w-full sm:mx-auto sm:max-w-[488px] lg:max-w-[440px]">
+          {/* A card only beside the desktop panel. On a phone the title sits in
+              the navy header and the form is the white page below it. */}
           <div className="lg:rounded-xl lg:border lg:border-border-light lg:bg-surface lg:p-xxl lg:shadow-sm">
-            <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
-            <div className="mt-xl">{children}</div>
+            <header className="bg-header px-lg pb-xxl lg:bg-transparent lg:p-0">
+              <div className="flex h-[56px] items-center lg:hidden">
+                <Wordmark />
+              </div>
+              <div className="mt-sm lg:mt-0">
+                <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} tone="navyOnPhone" />
+              </div>
+            </header>
+            <div className="px-lg pt-xl lg:mt-xl lg:p-0">{children}</div>
           </div>
 
-          {footer && (
-            <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
-          )}
-          {/* On a phone the brand panel (and its legal line) is hidden. */}
-          <div className="mt-xl flex justify-center lg:hidden">
-            <AuthLegal />
+          <div className="px-lg pb-xxl lg:p-0">
+            {footer && (
+              <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
+            )}
+            {/* On a phone the brand panel (and its legal line) is hidden. */}
+            <div className="mt-xl flex justify-center lg:hidden">
+              <AuthLegal />
+            </div>
           </div>
         </div>
       </main>
