@@ -35,11 +35,7 @@ const WHATSAPP_HREF = `https://wa.me/${normalizeWhatsappPhone(CONTACT_WHATSAPP) 
 
 export function LandingFooter() {
   return (
-    <footer className="relative isolate overflow-hidden bg-primary-950 text-text-inverse">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-b"
-      />
+    <footer className="relative isolate overflow-hidden bg-header text-text-inverse">
 
       <div className="mx-auto max-w-[1280px] px-xl pt-xxxxl pb-xl lg:pt-section">
         <div className="grid gap-xxxl md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">

@@ -254,7 +254,6 @@ export default function BookDemoPage() {
         {/* ── What the demo is ── */}
         <aside className="order-3 min-w-0 lg:sticky lg:top-xl lg:order-none lg:self-start">
           <div className="relative isolate overflow-hidden rounded-2xl surface-mesh-navy p-xl text-text-inverse lg:p-xxl">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial" />
             <div className="hidden lg:block">
               <p className="inline-flex items-center gap-xs rounded-full glass-dark px-sm py-xxs text-label-sm text-white/85">
                 <Clock className="size-3.5 text-success-bright" aria-hidden="true" />
@@ -385,7 +384,7 @@ export default function BookDemoPage() {
                               className={cn(
                                 'flex w-[76px] shrink-0 flex-col items-center rounded-lg border px-xs py-xs transition-colors',
                                 active
-                                  ? 'border-primary bg-primary text-text-inverse shadow-sm'
+                                  ? 'border-header bg-header text-text-inverse shadow-sm'
                                   : 'border-border-light bg-surface text-text-primary hover:border-primary',
                               )}
                             >
@@ -416,7 +415,7 @@ export default function BookDemoPage() {
                                     className={cn(
                                       'rounded-md border px-xs py-xs text-label-md transition-colors',
                                       chosen
-                                        ? 'border-primary bg-primary text-text-inverse'
+                                        ? 'border-header bg-header text-text-inverse'
                                         : 'border-border-light bg-surface text-text-primary hover:border-primary hover:bg-primary-50',
                                     )}
                                   >

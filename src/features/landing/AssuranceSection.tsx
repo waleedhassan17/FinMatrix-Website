@@ -69,10 +69,6 @@ export function AssuranceSection() {
       aria-labelledby="assurance-heading"
       className="relative isolate overflow-hidden surface-mesh-navy py-section lg:py-section-lg"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-      />
 
       <div className="mx-auto max-w-[1280px] px-xl">
         <SectionIntro
@@ -90,8 +86,8 @@ export function AssuranceSection() {
                   there is no shadow to deepen against navy, so the border and
                   the panel fill carry it instead. The transition lives HERE and
                   not on the Reveal wrapper, which owns its own. */}
-              <div className="group h-full rounded-xl border border-white/10 bg-white/[0.04] p-xl transition-[transform,background-color,border-color] duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <span className="flex size-11 items-center justify-center rounded-lg bg-white/10 ring-1 ring-inset ring-white/15 transition-colors duration-300 group-hover:bg-success-bright/15 group-hover:ring-success-bright/30">
+              <div className="h-full rounded-xl border border-white/10 bg-white/[0.04] p-xl transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.07] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <span className="flex size-11 items-center justify-center rounded-lg bg-white/10 ring-1 ring-inset ring-white/15">
                   <Icon className="size-5 text-success-bright" aria-hidden="true" />
                 </span>
                 <h3 className="mt-lg text-h3 text-text-inverse">{title}</h3>

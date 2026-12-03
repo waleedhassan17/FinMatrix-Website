@@ -157,7 +157,7 @@ export function LandingNav() {
             asChild
             className={cn(
               'px-lg',
-              !solid && 'bg-surface text-primary-900 hover:bg-primary-50',
+              !solid && 'bg-surface text-header hover:bg-primary-50',
             )}
           >
             <Link to="/register">Create account</Link>
@@ -188,10 +188,6 @@ export function LandingNav() {
                 the animation finishes, so a short fade and slide is all it takes.
                 Both states need an animation or the close is instant again. */}
             <Dialog.Content className="fixed inset-0 z-[60] flex flex-col overflow-y-auto surface-mesh-navy px-lg pb-xl text-text-inverse data-[state=closed]:animate-drawer-out data-[state=open]:animate-drawer-in motion-reduce:animate-none md:hidden">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 pattern-grid-dark fade-mask-b"
-              />
 
               <div className="relative flex h-[72px] shrink-0 items-center justify-between">
                 <Dialog.Title asChild>
@@ -232,7 +228,7 @@ export function LandingNav() {
                   full
                   size="lg"
                   asChild
-                  className="bg-surface text-primary-900 hover:bg-primary-50"
+                  className="bg-surface text-header hover:bg-primary-50"
                 >
                   <Link to="/register">Create account</Link>
                 </Button>

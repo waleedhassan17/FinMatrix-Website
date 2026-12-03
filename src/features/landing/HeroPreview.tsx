@@ -282,11 +282,6 @@ export function HeroPreview() {
       aria-label="Illustration of the FinMatrix dashboard: stock value, receivables, a weekly dispatch trend, recent invoices and a dispatched delivery."
       className="relative"
     >
-      {/* Light pooled behind the window, so it reads as lifted off the ground. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-xxxxl -z-10 glow-primary"
-      />
 
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-xl">
         {/* Window chrome — it reads as the product, not as a card. */}

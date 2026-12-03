@@ -245,7 +245,7 @@ export default function MyAccountPage() {
           <div className="flex items-center gap-md px-lg py-md">
             <span
               aria-hidden="true"
-              className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary text-h4 text-text-inverse"
+              className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-header text-h4 text-text-inverse"
             >
               {initialsOf(company?.name)}
             </span>

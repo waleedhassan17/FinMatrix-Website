@@ -24,7 +24,7 @@ export function WizardStepper({ current, reachable, onSelect }: { current: numbe
               aria-current={active ? 'step' : undefined}
               className={cn(
                 'flex items-center gap-xs rounded-full px-sm py-xs text-label-md transition-colors',
-                active ? 'bg-primary text-text-inverse' : open ? 'text-text-primary hover:bg-primary-tint' : 'cursor-not-allowed text-text-disabled',
+                active ? 'bg-header text-text-inverse' : open ? 'text-text-primary hover:bg-primary-tint' : 'cursor-not-allowed text-text-disabled',
               )}
             >
               <span

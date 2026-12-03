@@ -30,7 +30,7 @@ export function ProofStrip() {
   return (
     <section
       aria-labelledby="built-for-heading"
-      className="bg-primary-950 py-xxl text-text-inverse"
+      className="bg-header py-xxl text-text-inverse"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-lg px-xl lg:flex-row lg:justify-between">
         <Reveal>
@@ -47,8 +47,8 @@ export function ProofStrip() {
         <ul className="flex flex-wrap items-center justify-center gap-sm">
           {SECTORS.map(({ icon: Icon, label }, i) => (
             <Reveal as="li" key={label} delay={80 + i * 60}>
-              <span className="flex items-center gap-xs rounded-full border border-white/10 bg-white/5 px-md py-xs text-label-md text-white/85 transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <Icon className="size-4 text-primary-300" aria-hidden="true" />
+              <span className="flex items-center gap-xs rounded-full border border-white/10 bg-white/5 px-md py-xs text-label-md text-white/85">
+                <Icon className="size-4 text-white/70" aria-hidden="true" />
                 {label}
               </span>
             </Reveal>

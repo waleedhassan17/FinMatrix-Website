@@ -63,10 +63,6 @@ export function WorkflowSection() {
       aria-labelledby="how-heading"
       className="relative isolate scroll-mt-20 overflow-hidden bg-primary-50 py-section lg:py-section-lg"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid fade-mask-radial"
-      />
 
       <div className="mx-auto max-w-[1280px] px-xl">
         <SectionIntro
@@ -101,9 +97,9 @@ export function WorkflowSection() {
               const Icon = step.icon;
               return (
                 <Reveal as="li" key={step.n} delay={i * 90}>
-                  <div className="relative flex h-full flex-col rounded-xl border border-primary-100 bg-surface p-xl shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="relative flex h-full flex-col rounded-xl border border-primary-100 bg-surface p-xl shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <div className="flex items-center justify-between">
-                      <span className="flex size-12 items-center justify-center rounded-full bg-linear-to-br from-primary to-primary-800 text-text-inverse shadow-md ring-4 ring-primary-50">
+                      <span className="flex size-12 items-center justify-center rounded-full bg-header text-text-inverse shadow-md ring-4 ring-primary-50">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
                       <span

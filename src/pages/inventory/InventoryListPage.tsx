@@ -240,7 +240,7 @@ export default function InventoryListPage() {
               className={cn(
                 'rounded-full px-md py-xs text-label-md transition-colors',
                 filter === value
-                  ? 'bg-primary text-text-inverse'
+                  ? 'bg-header text-text-inverse'
                   : 'bg-surface-2 text-text-secondary hover:text-text-primary',
               )}
             >

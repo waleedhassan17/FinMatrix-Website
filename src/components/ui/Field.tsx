@@ -161,7 +161,7 @@ export function Switch({
         disabled={disabled}
         className={cn(
           'relative h-6 w-11 shrink-0 rounded-full transition-colors outline-none',
-          'data-[state=checked]:bg-primary data-[state=unchecked]:bg-neutral-300',
+          'data-[state=checked]:bg-header data-[state=unchecked]:bg-neutral-300',
           disabled && 'opacity-60',
         )}
       >

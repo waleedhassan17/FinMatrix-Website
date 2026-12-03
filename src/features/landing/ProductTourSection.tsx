@@ -199,7 +199,7 @@ export function ProductTourSection() {
                     className={cn(
                       'inline-flex items-center gap-xs rounded-full border px-md py-xs text-label-sm uppercase tracking-wide transition-colors',
                       active
-                        ? 'border-primary-900 bg-primary-900 text-text-inverse'
+                        ? 'border-header bg-header text-text-inverse'
                         : 'border-border bg-surface text-text-secondary hover:border-primary-200 hover:text-primary',
                     )}
                   >
@@ -225,7 +225,6 @@ export function ProductTourSection() {
             {/* Texture, as the ground the cards sit on. Decoration only.
                 (Oversized rotated brand marks were tried here and dropped:
                 software-rendered browsers stalled painting them on scroll.) */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial" />
 
             {/* Stickers */}
             <span aria-hidden="true" className={cn(sticker, 'top-lg right-lg hidden rotate-[8deg] md:block')}>

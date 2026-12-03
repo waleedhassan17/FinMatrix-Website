@@ -40,14 +40,6 @@ export function CtaSection() {
       <div className="mx-auto max-w-[1280px] px-xl">
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-2xl surface-mesh-navy px-xl py-xxxxl text-center text-text-inverse shadow-xl sm:px-xxxxl lg:py-section">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 texture-grain opacity-[0.07]"
-            />
 
             <h2
               id="cta-heading"
@@ -69,7 +61,7 @@ export function CtaSection() {
               <Button
                 size="lg"
                 asChild
-                className="bg-surface px-xl text-primary-900 shadow-lg hover:bg-primary-50"
+                className="bg-surface px-xl text-header shadow-lg hover:bg-primary-50"
               >
                 <Link to="/register">
                   Start your 30-day free trial

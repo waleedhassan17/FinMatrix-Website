@@ -447,12 +447,12 @@ export const HEADER_BG = '#111D28';
 export const HEADER_RADIUS = 26;
 
 /**
- * The sidebar gradient. This one is genuinely a gradient and comes from the
- * web reference rather than the app (the app has no sidebar) — but both stops
- * sit in the same navy family as HEADER_BG and primary, so it reads as one
- * product.
+ * The console sidebar's background: the header navy, flat. It was a lighter
+ * #1A365D → #0F2544 gradient, a third navy beside the header and the landing
+ * page; the product now has one. (Kept as a CSS background value so the
+ * sidebar's `style={{ background }}` is unchanged.)
  */
-export const SIDEBAR_GRADIENT = 'linear-gradient(to bottom, #1A365D, #0F2544)';
+export const SIDEBAR_GRADIENT = HEADER_BG;
 
 // ───────────────────────────────────────────────
 // 9. Chart series

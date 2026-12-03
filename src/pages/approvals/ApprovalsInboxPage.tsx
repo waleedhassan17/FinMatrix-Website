@@ -122,7 +122,7 @@ export default function ApprovalsInboxPage() {
               className={cn(
                 'rounded-full px-sm py-xxs text-label-md transition-colors',
                 value === status
-                  ? 'bg-primary text-text-inverse'
+                  ? 'bg-header text-text-inverse'
                   : 'bg-neutral-100 text-text-secondary hover:bg-neutral-200',
               )}
             >

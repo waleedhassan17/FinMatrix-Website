@@ -102,22 +102,15 @@ function FeatureCard({
   return (
     <div
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-light bg-surface p-xl shadow-card',
-        'transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg',
-        'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        // A quiet hover: a small lift, a firmer edge, a soft shadow — no colour.
+        'relative flex h-full flex-col overflow-hidden rounded-xl border border-border-light bg-surface p-xl shadow-card',
+        'transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         split && 'lg:flex-row lg:items-center lg:gap-xxxl',
       )}
     >
-      {/* A brand rule that lights along the top edge on hover. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-primary via-primary-600 to-accent-teal opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
 
       <div className={cn(split && 'lg:w-[42%] lg:shrink-0')}>
-        <span className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-primary-50 to-primary-100 ring-1 ring-inset ring-primary-200">
-          <Icon className="size-6 text-primary" aria-hidden="true" />
-        </span>
+        <Icon className="size-7 text-header" aria-hidden="true" />
         <h3 className="mt-lg text-h3 text-text-primary">{module.title}</h3>
         <p className="mt-sm text-body-md text-text-secondary">{module.body}</p>
       </div>
@@ -242,10 +235,6 @@ export function ModulesSection() {
       aria-labelledby="modules-heading"
       className="relative isolate scroll-mt-20 overflow-hidden bg-surface py-section lg:py-section-lg"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] pattern-dots fade-mask-b"
-      />
 
       <div className="mx-auto max-w-[1280px] px-xl">
         {/* The lede used to open "Most small distributors…", which told a reader

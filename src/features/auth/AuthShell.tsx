@@ -11,8 +11,9 @@
 //         header with the logo and the page title, and the form straight on
 //         the white page below it (no card, nothing overlapping) — as the
 //         mobile app draws it.
-//   'lg'  The navy header with the logo and the title, over the page. The role
-//         picker lays two large cards side by side and needs its full 880px.
+//   'lg'  A white card centred on the full dark-navy page, the logo above it.
+//         The role picker lays two large cards side by side in it and needs
+//         its full 880px.
 //
 // `accent` picks the panel's copy: the owner's door or the staff workspace;
 // the eyebrow above the form title names the portal. One navy throughout: no
@@ -205,30 +206,25 @@ export function AuthShell({
   width?: 'sm' | 'lg';
 }) {
   if (width === 'lg') {
+    // The role picker: a white card centred on the full dark-navy page, the
+    // logo above it — the layout this page has always had, in the one navy.
     return (
-      <div className="flex min-h-screen flex-col bg-background">
-        {/* The app's navy header, carrying the page title. */}
-        <header className="bg-header px-lg pb-xxl">
-          <div className="mx-auto max-w-[880px]">
-            <div className="flex h-[64px] items-center">
-              <Wordmark />
-            </div>
-            <div className="mt-md">
-              <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} tone="onNavy" />
-            </div>
+      <div className="flex min-h-screen items-center justify-center bg-header px-lg py-xxxxl">
+        <main className="w-full max-w-[880px]">
+          <div className="mb-xl flex justify-center">
+            <Wordmark />
           </div>
-        </header>
 
-        <main className="w-full flex-1 px-lg py-xxl">
-          <div className="mx-auto max-w-[880px]">
-            {children}
+          <div className="rounded-2xl bg-surface p-xl shadow-xl sm:p-xxl">
+            <CardHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
+            <div className="mt-xl">{children}</div>
+          </div>
 
-            {footer && (
-              <div className="mt-lg text-center text-body-sm text-text-secondary">{footer}</div>
-            )}
-            <div className="mt-xxl flex justify-center">
-              <AuthLegal />
-            </div>
+          {footer && (
+            <div className="mt-lg text-center text-body-sm text-white/70">{footer}</div>
+          )}
+          <div className="mt-xl flex justify-center">
+            <AuthLegal tone="dark" />
           </div>
         </main>
       </div>

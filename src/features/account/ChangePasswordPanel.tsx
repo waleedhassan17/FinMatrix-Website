@@ -298,7 +298,7 @@ function Stepper({ current }: { current: Step }) {
               <span
                 className={cn(
                   'flex size-6 shrink-0 items-center justify-center rounded-full text-label-sm tabular transition-colors',
-                  state === 'done' && 'bg-primary text-text-inverse',
+                  state === 'done' && 'bg-header text-text-inverse',
                   state === 'current' && 'bg-primary-tint text-primary ring-1 ring-primary',
                   state === 'todo' && 'bg-neutral-100 text-text-tertiary',
                 )}

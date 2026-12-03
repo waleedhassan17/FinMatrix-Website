@@ -275,7 +275,7 @@ export default function InvoiceListPage() {
                   className={cn(
                     'flex items-center gap-xs rounded-full px-sm py-xxs text-label-md transition-colors',
                     value === tab
-                      ? 'bg-primary text-text-inverse'
+                      ? 'bg-header text-text-inverse'
                       : 'bg-neutral-100 text-text-secondary hover:bg-neutral-200',
                   )}
                 >

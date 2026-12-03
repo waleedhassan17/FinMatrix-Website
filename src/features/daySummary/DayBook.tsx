@@ -218,7 +218,7 @@ export function DayBook({
                   on
                     ? t.warn
                       ? 'border-warning bg-warning text-text-inverse'
-                      : 'border-primary bg-primary text-text-inverse'
+                      : 'border-header bg-header text-text-inverse'
                     : t.warn
                       ? 'border-warning-light bg-warning-lighter text-text-primary hover:border-warning'
                       : 'border-border-light bg-surface text-text-secondary hover:border-border hover:text-text-primary',

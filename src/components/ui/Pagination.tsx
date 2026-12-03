@@ -109,7 +109,7 @@ export function Pagination({
                     className={cn(
                       btn,
                       p === page
-                        ? 'bg-primary text-text-inverse'
+                        ? 'bg-header text-text-inverse'
                         : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary',
                     )}
                   >

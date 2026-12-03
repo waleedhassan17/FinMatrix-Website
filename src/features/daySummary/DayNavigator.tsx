@@ -165,7 +165,7 @@ export function DayNavigator({
                   isSameMonth(d, month) && !selected && 'text-text-primary',
                   !selected && !future && 'hover:bg-surface-hover',
                   isToday && !selected && 'ring-1 ring-inset ring-primary text-primary',
-                  selected && 'bg-primary text-text-inverse',
+                  selected && 'bg-header text-text-inverse',
                   future && 'cursor-not-allowed opacity-30',
                 )}
               >

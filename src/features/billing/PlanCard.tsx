@@ -38,7 +38,7 @@ function PlanBody({ plan, selected }: { plan: Plan; selected: boolean }) {
   return (
     <>
       {selected && (
-        <span className="absolute top-lg right-lg flex size-6 items-center justify-center rounded-full bg-primary shadow-md">
+        <span className="absolute top-lg right-lg flex size-6 items-center justify-center rounded-full bg-header shadow-md">
           <Check className="size-4 text-text-inverse" aria-hidden="true" />
         </span>
       )}
@@ -131,7 +131,7 @@ export function PlanCard({
           'absolute -top-md left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-md py-xxs text-overline shadow-md',
           tone === 'dark'
             ? 'bg-success-bright text-primary-950'
-            : 'bg-primary text-text-inverse',
+            : 'bg-header text-text-inverse',
         )}
       >
         Recommended
@@ -162,7 +162,7 @@ export function PlanCard({
           className={cn(
             'mt-xl flex h-12 w-full items-center justify-center rounded-sm text-label-lg transition-colors',
             selected
-              ? 'bg-primary text-text-inverse'
+              ? 'bg-header text-text-inverse'
               : 'border border-border bg-surface text-text-primary',
           )}
         >

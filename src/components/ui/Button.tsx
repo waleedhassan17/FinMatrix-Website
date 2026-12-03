@@ -30,7 +30,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-text-inverse hover:bg-primary-hover',
+        // The product's dark navy (the header colour): every primary action
+        // matches the navy the site, the sidebar and the app headers wear.
+        primary: 'bg-header text-text-inverse hover:bg-header-hover',
         secondary:
           'border border-border bg-surface text-text-primary hover:bg-surface-hover',
         danger: 'bg-danger text-text-inverse hover:bg-danger-hover',

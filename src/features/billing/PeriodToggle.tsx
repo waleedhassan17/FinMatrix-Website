@@ -53,7 +53,7 @@ export function PeriodToggle({
         className={cn(
           'pointer-events-none absolute top-xxs bottom-xxs left-xxs rounded-lg shadow-md',
           'transition-transform duration-300 ease-out motion-reduce:transition-none',
-          dark ? 'bg-surface' : 'bg-primary',
+          dark ? 'bg-surface' : 'bg-header',
         )}
         style={{
           width: `calc((100% - 8px) / ${terms.length})`,

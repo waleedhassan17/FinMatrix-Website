@@ -118,7 +118,7 @@ export function FaqSection() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-md px-lg py-lg text-h4 text-text-primary marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-50 transition-[transform,background-color] duration-200 group-open:rotate-45 group-open:bg-primary motion-reduce:transition-none">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-50 transition-[transform,background-color] duration-200 group-open:rotate-45 group-open:bg-header motion-reduce:transition-none">
                     <Plus
                       className="size-4 text-primary transition-colors group-open:text-text-inverse"
                       aria-hidden="true"

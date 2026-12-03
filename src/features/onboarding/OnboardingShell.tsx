@@ -79,7 +79,7 @@ export function OnboardingShell({
                       <span
                         className={cn(
                           'flex size-5 items-center justify-center rounded-full text-caption',
-                          isCurrent && 'bg-primary text-text-inverse',
+                          isCurrent && 'bg-header text-text-inverse',
                           done && 'bg-success-bright text-primary-950',
                           !done && !isCurrent && 'bg-white/10 text-white/70',
                         )}

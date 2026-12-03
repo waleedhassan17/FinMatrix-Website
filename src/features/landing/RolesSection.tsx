@@ -67,7 +67,7 @@ const ROLES: Role[] = [
 const BAND: Record<Tone, string> = {
   navy: 'surface-mesh-navy',
   teal: 'surface-mesh-teal',
-  neutral: 'bg-linear-to-br from-neutral-700 to-neutral-900',
+  neutral: 'surface-mesh-navy',
 };
 
 const ACCENT: Record<Tone, string> = {
@@ -95,12 +95,8 @@ export function RolesSection() {
             const Icon = role.icon;
             return (
               <Reveal as="li" key={role.title} delay={i * 80}>
-                <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border-light bg-surface shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border-light bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <div className={cn('relative isolate h-28', BAND[role.tone])}>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-                    />
                     <span className="absolute -bottom-lg left-xl flex size-14 items-center justify-center rounded-xl bg-surface shadow-lg ring-1 ring-border-light">
                       <Icon className={cn('size-6', ACCENT[role.tone])} aria-hidden="true" />
                     </span>

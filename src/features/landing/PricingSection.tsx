@@ -38,14 +38,6 @@ export function PricingSection() {
       aria-labelledby="pricing-heading"
       className="relative isolate scroll-mt-20 overflow-hidden surface-mesh-navy py-section text-text-inverse lg:py-section-lg"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 texture-grain opacity-[0.06]"
-      />
 
       <div className="mx-auto max-w-[1280px] px-xl">
         <SectionIntro

@@ -53,19 +53,6 @@ export function HeroSection() {
 
   return (
     <section className="relative isolate overflow-hidden surface-mesh-navy text-text-inverse">
-      {/* Texture. Every layer is inert decoration. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 pattern-grid-dark fade-mask-radial"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 texture-grain opacity-[0.07]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent"
-      />
 
       <div className="mx-auto grid max-w-[1280px] items-start gap-xxxxl px-xl pt-[128px] pb-section lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-xxxl lg:pt-[160px] lg:pb-section-lg">
         <div>
@@ -95,8 +82,7 @@ export function HeroSection() {
             {/* hero-lg at most: the category headline is longer than the brand
                 line it replaced, and at hero-xl it ran to four lines. */}
             <h1 className="mt-xl max-w-[720px] text-balance text-hero-md text-text-inverse sm:text-hero-lg">
-              Complete business management on one integrated{' '}
-              <span className="gradient-text-light">ERP platform.</span>
+              Complete business management on one integrated ERP platform.
             </h1>
           </Reveal>
 
@@ -118,7 +104,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 asChild
-                className="bg-surface px-xl text-primary-900 shadow-lg hover:bg-primary-50"
+                className="bg-surface px-xl text-header shadow-lg hover:bg-primary-50"
               >
                 <Link to="/register">
                   Start your 30-day free trial

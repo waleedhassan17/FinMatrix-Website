@@ -157,7 +157,7 @@ export default function JournalEntryListPage() {
             className={cn(
               'rounded-full px-md py-xs text-label-md transition-colors',
               tab === value
-                ? 'bg-primary text-neutral-0'
+                ? 'bg-header text-neutral-0'
                 : 'bg-surface-2 text-text-secondary hover:text-text-primary',
             )}
           >

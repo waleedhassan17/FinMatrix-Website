@@ -149,8 +149,11 @@
 
   /* ── Header / sidebar ─────────────────────────────── */
   --color-header: #111d28;
-  --color-sidebar-from: #1a365d;
-  --color-sidebar-to: #0f2544;
+  /* A dark-navy button under the pointer: one step lighter, so it answers. */
+  --color-header-hover: #1e2f3f;
+  /* The console sidebar is the header navy too — one navy across the product. */
+  --color-sidebar-from: #111d28;
+  --color-sidebar-to: #111d28;
 
   /* ── Type scale ───────────────────────────────────────
      Name a role, never a size and weight: `text-h2`, not
@@ -444,55 +447,30 @@
    for one of its bg-*, mask-* or text-* utilities — and none starts with
    `text-`, which tailwind-merge would file as a colour. */
 
-/* Navy mesh: hero, pricing band, auth brand panel. The glows are radial
-   gradients rather than blurred elements — the same look, with no filter pass
-   for a mid-range phone to pay for. */
+/* THE dark surface: the app header's navy (#111D28), the product's one main
+   colour — hero, pricing, assurance, call to action, footer, sign-in panel.
+   Flat, with only a barely-there vertical shift for depth. It used to be a
+   lighter primary-800→950 gradient with blue and teal glows, which made the
+   website a different navy from the app and its own sign-in pages. The name
+   stays so every section picks the colour up from here. */
 @utility surface-mesh-navy {
-  background-color: var(--color-primary-900);
-  background-image:
-    radial-gradient(
-      55% 60% at 88% 6%,
-      color-mix(in oklab, var(--color-primary-600) 78%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      42% 52% at 2% 98%,
-      color-mix(in oklab, var(--color-accent-teal) 34%, transparent) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      38% 38% at 58% 42%,
-      color-mix(in oklab, var(--color-primary) 30%, transparent) 0%,
-      transparent 70%
-    ),
-    linear-gradient(
-      165deg,
-      var(--color-primary-800) 0%,
-      var(--color-primary-900) 48%,
-      var(--color-primary-950) 100%
-    );
+  background-color: var(--color-header);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-header) 0%,
+    color-mix(in oklab, var(--color-header) 88%, black) 100%
+  );
 }
 
-/* The staff door's panel: the same construction, turned teal. */
+/* Was the staff panel's teal mesh; now the same dark navy, so every dark
+   surface is one colour. */
 @utility surface-mesh-teal {
-  background-color: var(--color-accent-teal-950);
-  background-image:
-    radial-gradient(
-      55% 60% at 88% 6%,
-      color-mix(in oklab, var(--color-accent-teal) 82%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      42% 52% at 2% 98%,
-      color-mix(in oklab, var(--color-primary-600) 42%, transparent) 0%,
-      transparent 72%
-    ),
-    linear-gradient(
-      165deg,
-      var(--color-accent-teal-dark) 0%,
-      var(--color-accent-teal-950) 55%,
-      var(--color-primary-950) 100%
-    );
+  background-color: var(--color-header);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-header) 0%,
+    color-mix(in oklab, var(--color-header) 88%, black) 100%
+  );
 }
 
 /* A soft pool of light, for sitting behind a floating card on a dark ground. */
