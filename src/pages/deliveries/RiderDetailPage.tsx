@@ -396,7 +396,7 @@ export default function RiderDetailPage() {
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset this rider’s password?"
-        description="A new password is issued and shown once. The old one stops working immediately — the rider is signed out until you pass the new one on."
+        description="A new password is issued. The old one stops working and the rider is signed out until you pass the new one on. You can show it again from this page."
         confirmLabel="Reset password"
         destructive
         busy={reset.isPending}

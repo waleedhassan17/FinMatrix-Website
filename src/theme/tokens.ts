@@ -192,6 +192,13 @@ export const colors = {
   brandRed: palette.brandRed,
   brandCanvas: palette.brandCanvas,
 
+  // Receipt roll — consumed by the receipt PDF only (features/pdf/ReceiptPdf.tsx;
+  // the app's receiptHtml.ts takes the same pair). A thermal printer has one
+  // ink: pure black, not textPrimary's slate, which its head dithers into
+  // speckled strokes.
+  receiptInk: '#000000',
+  receiptPaper: '#FFFFFF',
+
   // ── Interaction states ──────────────────────────────────────────────
   // The app defines primaryHover as teal600 (#0E8C80) — a leftover from when
   // the brand was teal. On mobile it is inert (no hover), so the wrong value

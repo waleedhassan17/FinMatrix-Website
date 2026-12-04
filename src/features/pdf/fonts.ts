@@ -32,8 +32,9 @@ export function registerPdfFonts(): void {
   Font.register({
     family: PDF_MONO_FAMILY,
     fonts: [
-      { src: robotoMono400, fontWeight: 400 },
-      { src: robotoMono700, fontWeight: 700 },
+      // The receipt's two weights: pdfWeight.regular and pdfWeight.bold.
+      { src: robotoMono400, fontWeight: typography.bodySm.fontWeight },
+      { src: robotoMono700, fontWeight: typography.h3.fontWeight },
     ],
   });
   // Never hyphenate: a split invoice number or customer name reads as a typo.

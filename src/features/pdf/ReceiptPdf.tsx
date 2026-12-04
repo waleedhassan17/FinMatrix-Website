@@ -4,6 +4,8 @@ import type { DocumentModel } from '@/features/documents/documentModel';
 import { receiptLines } from '@/features/documents/receiptLines';
 import { PDF_MONO_FAMILY } from '@/features/pdf/fonts';
 import { RECEIPT_COLUMNS, RECEIPT_WIDTH, type ReceiptSize } from '@/features/pdf/paper';
+import { pdfWeight } from '@/features/pdf/pdfTheme';
+import { colors } from '@/theme/tokens';
 
 /** Roboto Mono's advance width, as a fraction of the font size. */
 const MONO_ADVANCE = 0.6;
@@ -65,8 +67,8 @@ export function ReceiptPage({
         fontFamily: PDF_MONO_FAMILY,
         fontSize: receiptFontSize(size),
         lineHeight: 1.3,
-        color: '#000000',
-        backgroundColor: '#ffffff',
+        color: colors.receiptInk,
+        backgroundColor: colors.receiptPaper,
         paddingHorizontal: MARGIN[size],
         paddingTop: 10,
         // The tear-off: a receipt printer cuts a little below the last line.
@@ -74,7 +76,7 @@ export function ReceiptPage({
       }}
     >
       {lines.map((line, i) => (
-        <Text key={i} style={{ fontWeight: line.bold ? 700 : 400 }}>
+        <Text key={i} style={{ fontWeight: line.bold ? pdfWeight.bold : pdfWeight.regular }}>
           {printable(line.text)}
         </Text>
       ))}
